@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html data-wb-theme="light" lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>涨停次日预测 | 2026年12月08日</title>
+<style>
+:root {
+    --bg:#f4f6f8;
+    --card:#e7f1fc;
+    --card2:#e7f1fc;
+    --border:#d8dee4;
+    --text:#1f2328;
+    --text2:#5b6570;
+    --accent:#0a66c2;
+    --red:#ef4444;
+    --green:#22c55e;
+    --orange:#f97316;
+    --yellow:#eab308;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family:-apple-system, 'SF Pro', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    min-height:100vh;
+}
+.container { max-width:1200px; margin:0 auto; padding:20px; }
+header {
+    text-align:center;
+    padding:40px 0 30px;
+    background:linear-gradient(135deg, #e7f1fc 0%, #e7f1fc 50%, #e7f1fc 100%);
+    border-bottom:1px solid var(--border);
+    margin:-20px -20px 30px;
+    padding-left:20px;
+    padding-right:20px;
+}
+header h1 {
+    font-size:2rem;
+    font-weight:700;
+    background:linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:8px;
+}
+header .date {
+    font-size:1.1rem;
+    color:var(--text2);
+}
+header .date span {
+    color:var(--accent);
+    font-weight:600;
+}
+.stats-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
+    gap:16px;
+    margin-bottom:30px;
+}
+.stat-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+}
+.stat-card .label { font-size:0.85rem; color:var(--text2); margin-bottom:6px; }
+.stat-card .value { font-size:1.8rem; font-weight:700; }
+.stat-card .sub { font-size:0.75rem; color:var(--text2); margin-top:4px; }
+
+.section {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:24px;
+    margin-bottom:24px;
+}
+.section h2 {
+    font-size:1.2rem;
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+.section h2 .icon { font-size:1.3rem; }
+
+.focus-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(340px, 1fr));
+    gap:12px;
+}
+.focus-card {
+    background:var(--card2);
+    border-radius:8px;
+    padding:14px 16px;
+    transition:transform 0.2s;
+}
+.focus-card:hover { transform:translateY(-2px); }
+.focus-header { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.focus-grade {
+    display:inline-block;
+    padding:2px 8px;
+    border-radius:4px;
+    color:white;
+    font-size:0.8rem;
+    font-weight:700;
+}
+.focus-name { font-weight:600; font-size:1rem; }
+.focus-code { color:var(--text2); font-size:0.85rem; }
+.focus-prob { margin-left:auto; font-size:1.1rem; font-weight:700; }
+.focus-details { display:flex; flex-wrap:wrap; gap:12px; font-size:0.8rem; color:var(--text2); }
+
+.grade-dist {
+    display:flex;
+    align-items:flex-end;
+    gap:8px;
+    height:140px;
+    padding-top:20px;
+}
+.grade-bar-wrap {
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    height:100%;
+    justify-content:flex-end;
+}
+.grade-bar {
+    width:100%;
+    border-radius:6px 6px 0 0;
+    min-height:4px;
+    transition:height 0.5s ease;
+}
+.grade-label {
+    margin-top:8px;
+    font-size:0.85rem;
+    font-weight:600;
+}
+.grade-count {
+    margin-bottom:4px;
+    font-size:0.8rem;
+    color:var(--text2);
+}
+
+.industry-row {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:8px;
+}
+.industry-name { width:80px; text-align:right; font-size:0.85rem; color:var(--text2); }
+.industry-bar-bg {
+    flex:1;
+    height:20px;
+    background:var(--card2);
+    border-radius:10px;
+    overflow:hidden;
+}
+.industry-bar {
+    height:100%;
+    background:linear-gradient(90deg, var(--accent), #8b5cf6);
+    border-radius:10px;
+    transition:width 0.5s ease;
+}
+.industry-count { width:30px; font-size:0.85rem; color:var(--text2); }
+
+.table-wrap {
+    overflow-x:auto;
+    margin-top:12px;
+}
+table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.88rem;
+}
+th {
+    background:var(--card2);
+    padding:10px 12px;
+    text-align:left;
+    font-weight:600;
+    color:var(--text2);
+    position:sticky;
+    top:0;
+    border-bottom:2px solid var(--border);
+    white-space:nowrap;
+}
+td { padding:8px 12px; border-bottom:1px solid var(--border); white-space:nowrap; }
+tr:hover { background:rgba(59,130,246,0.06); }
+.rank { color:var(--text2); font-size:0.8rem; }
+.code { font-family:'SF Mono', 'Consolas', monospace; color:var(--accent); }
+.name { font-weight:500; }
+.prob { font-weight:700; }
+.industry { color:var(--text2); font-size:0.8rem; }
+.grade-cell { border-radius:4px; text-align:center; }
+
+/* 操作指导样式 */
+.guide-ok { background:rgba(34,197,94,0.04); }
+.guide-warn { background:rgba(234,179,8,0.06); }
+.guide-bad { background:rgba(239,68,68,0.06); }
+.guide-grade {
+    display:inline-block;
+    padding:2px 8px;
+    border-radius:4px;
+    color:white;
+    font-size:0.8rem;
+    font-weight:700;
+    min-width:28px;
+    text-align:center;
+}
+.risk-cell { font-weight:600; font-size:0.85rem; white-space:nowrap; }
+.guide-summary {
+    display:flex;
+    gap:24px;
+    margin-bottom:14px;
+    flex-wrap:wrap;
+}
+.summary-item { font-size:0.85rem; color:var(--text2); }
+.summary-num { font-weight:700; color:var(--accent); }
+
+.filter-bar {
+    display:flex;
+    gap:8px;
+    margin-bottom:16px;
+    flex-wrap:wrap;
+}
+.filter-btn {
+    padding:6px 14px;
+    border-radius:20px;
+    border:1px solid var(--border);
+    background:var(--card2);
+    color:var(--text2);
+    cursor:pointer;
+    font-size:0.85rem;
+    transition:all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active {
+    border-color:var(--accent);
+    color:var(--accent);
+    background:rgba(59,130,246,0.1);
+}
+.copy-btn {
+    padding:6px 14px;
+    border-radius:20px;
+    border:1px solid #22c55e;
+    background:rgba(34,197,94,0.1);
+    color:#1a7f37;
+    cursor:pointer;
+    font-size:0.85rem;
+    transition:all 0.2s;
+    margin-left:auto;
+}
+.copy-btn:hover { background:rgba(34,197,94,0.2); }
+.toast {
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#22c55e;
+    color:#fff;
+    padding:8px 20px;
+    border-radius:8px;
+    font-size:0.85rem;
+    z-index:9999;
+    opacity:0;
+    transition:opacity 0.3s;
+}
+.toast.show { opacity:1; }
+
+footer {
+    text-align:center;
+    padding:30px 0;
+    color:var(--text2);
+    font-size:0.8rem;
+    border-top:1px solid var(--border);
+    margin-top:20px;
+}
+footer a { color:var(--accent); text-decoration:none; }
+
+@media (max-width:768px) {
+    .stats-grid { grid-template-columns:repeat(2, 1fr); }
+    .focus-grid { grid-template-columns:1fr; }
+    table { font-size:0.78rem; }
+    td, th { padding:6px 8px; }
+}
+</style>
+<!--rp:start--><style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{line-height:1.8}img{max-width:100%;height:auto}.rpt-nav{position:sticky;top:0;z-index:60;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 6px;margin:0 0 22px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #d8dee4;font-family:-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.6}.rpt-nav a{font-size:.86em;padding:6px 14px;border:1px solid #d8dee4;border-radius:8px;color:#1f2328;background:#fff;text-decoration:none;transition:all .2s;white-space:nowrap}.rpt-nav a:hover{background:rgba(10,102,194,.08);border-color:#0a66c2;text-decoration:none}.rpt-nav a.active{background:#0a66c2;color:#fff;border-color:#0a66c2;font-weight:600}.rpt-nav.canvas{position:static;margin:0;border-radius:0;border-left:0;border-right:0;border-top:0;box-shadow:0 2px 10px rgba(0,0,0,.08);flex:0 0 auto}body:has(>.rpt-nav.canvas){display:flex;flex-direction:column;height:100vh;overflow:hidden;padding:0}body:has(>.rpt-nav.canvas)>.app{flex:1 1 0;min-height:0;height:auto}@media(max-width:760px){.rpt-nav{padding:8px 4px;gap:5px;margin-bottom:16px}.rpt-nav a{padding:5px 10px;font-size:.8em}}@media(max-width:760px){html,body{max-width:100%;overflow-x:hidden}.rpt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}table{max-width:100%}th,td{padding:5px 6px}img,svg,video,iframe,pre{max-width:100%;height:auto}body{overflow-wrap:anywhere;word-break:break-word}h1{font-size:20px}h2{font-size:16px}h3{font-size:15px}}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#c9d1d9;border-radius:6px}::-webkit-scrollbar-track{background:transparent}</style><!--rp:end--></head>
+<body><!--rptnav:start--><div class="rpt-nav"><a href="../index.html">🏠 首页</a><a href="../index.html#latest">📅 最新</a><a href="../index.html#archive">🗂️ 历史归档</a><a href="../predict/index.html" class="active" title="涨停预测 列表">🎯 涨停预测</a></div><!--rptnav:end-->
+<div style="text-align:right;padding:10px 24px 0;"><a href="index.html" style="color:var(--accent);text-decoration:none;font-size:0.9rem;opacity:0.85;">📋 历史记录</a></div>
+<div class="container">
+<header>
+    <h1>📈 涨停次日预测</h1>
+    <div class="date">2026年12月08日 周二 | 首板数据自动分析</div>
+</header>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="label">今日首板</div>
+        <div class="value" style="color:var(--accent)">108</div>
+        <div class="sub">只股票涨停</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">重点标的</div>
+        <div class="value" style="color:var(--orange)">95</div>
+        <div class="sub">S/A+/A 级</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">最高概率</div>
+        <div class="value" style="color:var(--red)">43.3%</div>
+        <div class="sub">次日涨停概率</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">平均概率</div>
+        <div class="value" style="color:var(--yellow)">16.6%</div>
+        <div class="sub">基准率 18.8%</div>
+    </div>
+</div>
+<div class="section" style="padding:16px 20px">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <span style="font-size:1.3rem">🔥</span>
+        <div>
+            <div style="font-size:0.9rem;font-weight:600;color:var(--text1)">市场情绪：热烈</div>
+            <div style="font-size:0.8rem;color:var(--text2);margin-top:2px">热烈市场（涨停108只，高于历史P80=86），降低门槛</div>
+        </div>
+        <div style="margin-left:auto;text-align:right">
+            <div style="font-size:0.8rem;color:var(--text2)">动态推荐门槛</div>
+            <div style="font-size:1.1rem;font-weight:700;color:#cf222e">12.0%</div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h2><span class="icon">🎯</span> 重点推荐</h2>
+    <div class="focus-grid">
+        <div class="focus-card" style="border-left:4px solid #d8dee4">
+            <div class="focus-header">
+                <span class="focus-grade" style="background:#ff1744">S</span>
+                <span class="focus-name">西安饮食</span>
+                <span class="focus-code">SZ000721</span>
+                <span class="focus-prob" style="color:#ff1744">43.3%</span>
+            </div>
+            <div class="focus-details">
+                <span>🕐 09:35</span>
+                <span>📊 封成比 -%</span>
+                <span>💰 35.1亿</span>
+                <span>🏭 餐饮</span>
+            </div>
+        </div><div class="focus-card" style="border-left:4px solid #d8dee4">
+            <div class="focus-header">
+                <span class="focus-grade" style="background:#ff1744">S</span>
+                <span class="focus-name">绿康生化</span>
+                <span class="focus-code">SZ002868</span>
+                <span class="focus-prob" style="color:#ff1744">42.6%</span>
+            </div>
+            <div class="focus-details">
+                <span>🕐 09:35</span>
+                <span>📊 封成比 -%</span>
+                <span>💰 21.4亿</span>
+                <span>🏭 出售绿安生物</span>
+            </div>
+        </div><div class="focus-card" style="border-left:4px solid #d8dee4">
+            <div class="focus-header">
+                <span class="focus-grade" style="background:#ff1744">S</span>
+                <span class="focus-name">鑫科材料</span>
+                <span class="focus-code">SH600255</span>
+                <span class="focus-prob" style="color:#ff1744">33.9%</span>
+            </div>
+            <div class="focus-details">
+                <span>🕐 09:35</span>
+                <span>📊 封成比 -%</span>
+                <span>💰 51.3亿</span>
+                <span>🏭 高速铜连接</span>
+            </div>
+        </div><div class="focus-card" style="border-left:4px solid #d8dee4">
+            <div class="focus-header">
+                <span class="focus-grade" style="background:#ff1744">S</span>
+                <span class="focus-name">远程股份</span>
+                <span class="focus-code">SZ002692</span>
+                <span class="focus-prob" style="color:#ff1744">32.4%</span>
+            </div>
+            <div class="focus-details">
+                <span>🕐 09:35</span>
+                <span>📊 封成比 -%</span>
+                <span>💰 26.5亿</span>
+                <span>🏭 拟收购中复碳芯</span>
+            </div>
+        </div><div class="focus-card" style="border-left:4px solid #d8dee4">
+            <div class="focus-header">
+                <span class="focus-grade" style="background:#ff1744">S</span>
+                <span class="focus-name">中央商场</span>
+                <span class="focus-code">SH600280</span>
+                <span class="focus-prob" style="color:#ff1744">31.4%</span>
+            </div>
+            <div class="focus-details">
+                <span>🕐 09:35</span>
+                <span>📊 封成比 -%</span>
+                <span>💰 39.5亿</span>
+                <span>🏭 百货零售</span>
+            </div>
+        </div><div class="focus-card" style="border-left:4px solid #d8dee4">
+            <div class="focus-header">
+                <span class="focus-grade" style="background:#ff1744">S</span>
+                <span class="focus-name">捷荣技术</span>
+                <span class="focus-code">SZ002855</span>
+                <span class="focus-prob" style="color:#ff1744">26.7%</span>
+            </div>
+            <div class="focus-details">
+                <span>🕐 09:35</span>
+                <span>📊 封成比 -%</span>
+                <span>💰 35.5亿</span>
+                <span>🏭 消费电子</span>
+            </div>
+        </div><div class="focus-card" style="border-left:4px solid #d8dee4">
+            <div class="focus-header">
+                <span class="focus-grade" style="background:#ff1744">S</span>
+                <span class="focus-name">诚邦股份</span>
+                <span class="focus-code">SH603316</span>
+                <span class="focus-prob" style="color:#ff1744">25.6%</span>
+            </div>
+            <div class="focus-details">
+                <span>🕐 09:35</span>
+                <span>📊 封成比 -%</span>
+                <span>💰 27.2亿</span>
+                <span>🏭 半导体存储</span>
+            </div>
+        </div><div class="focus-card" style="border-left:4px solid #d8dee4">
+            <div class="focus-header">
+                <span class="focus-grade" style="background:#ff1744">S</span>
+                <span class="focus-name">长虹美菱</span>
+                <span class="focus-code">SZ000521</span>
+                <span class="focus-prob" style="color:#ff1744">25.0%</span>
+            </div>
+            <div class="focus-details">
+                <span>🕐 09:36</span>
+                <span>📊 封成比 -%</span>
+                <span>💰 53.1亿</span>
+                <span>🏭 洗衣机新品</span>
+            </div>
+        </div><div class="focus-card" style="border-left:4px solid #d8dee4">
+            <div class="focus-header">
+                <span class="focus-grade" style="background:#ff1744">S</span>
+                <span class="focus-name">华立股份</span>
+                <span class="focus-code">SH603038</span>
+                <span class="focus-prob" style="color:#ff1744">24.7%</span>
+            </div>
+            <div class="focus-details">
+                <span>🕐 09:36</span>
+                <span>📊 封成比 -%</span>
+                <span>💰 42.5亿</span>
+                <span>🏭 量子科技</span>
+            </div>
+        </div><div class="focus-card" style="border-left:4px solid #d8dee4">
+            <div class="focus-header">
+                <span class="focus-grade" style="background:#ff1744">S</span>
+                <span class="focus-name">均瑶健康</span>
+                <span class="focus-code">SH605388</span>
+                <span class="focus-prob" style="color:#ff1744">23.3%</span>
+            </div>
+            <div class="focus-details">
+                <span>🕐 09:36</span>
+                <span>📊 封成比 -%</span>
+                <span>💰 33.9亿</span>
+                <span>🏭 益生菌</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h2><span class="icon">🎯</span> 明日操作指导</h2>
+    <div class="guide-summary">
+        <div class="summary-item"><span class="summary-num">15</span> S级 | <span class="summary-num">13</span> 强质量 | <span class="summary-num" style="color:var(--red)">2</span> 不推荐</div>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text2);margin-bottom:12px">仅基于封板数据的客观评估，不构成投资建议。操作前请结合竞价和盘面。</p>
+    <div class="table-wrap">
+    <div class="rpt-scroll"><table>
+        <thead>
+            <tr>
+                <th>等级</th><th>代码</th><th>名称</th><th>概率</th><th>质量</th><th>风险/特征</th><th>开盘策略</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="guide-ok">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SZ000721</td>
+            <td class="name">西安饮食</td>
+            <td class="prob" style="color:#ff1744">43.3%</td>
+            <td class="risk-cell">✅ 强</td>
+            <td>封板质量好</td>
+            <td style="font-size:0.85rem;color:var(--text2)">竞价-1%~-3%低开→买入; 高开>3%→等回落</td>
+        </tr><tr class="guide-ok">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SZ002868</td>
+            <td class="name">绿康生化</td>
+            <td class="prob" style="color:#ff1744">42.6%</td>
+            <td class="risk-cell">✅ 强</td>
+            <td>封板质量好</td>
+            <td style="font-size:0.85rem;color:var(--text2)">竞价-1%~-3%低开→买入; 高开>3%→等回落</td>
+        </tr><tr class="guide-ok">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SH600255</td>
+            <td class="name">鑫科材料</td>
+            <td class="prob" style="color:#ff1744">33.9%</td>
+            <td class="risk-cell">✅ 强</td>
+            <td>封板质量好</td>
+            <td style="font-size:0.85rem;color:var(--text2)">竞价-1%~-3%低开→买入; 高开>3%→等回落</td>
+        </tr><tr class="guide-ok">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SZ002692</td>
+            <td class="name">远程股份</td>
+            <td class="prob" style="color:#ff1744">32.4%</td>
+            <td class="risk-cell">✅ 强</td>
+            <td>封板质量好</td>
+            <td style="font-size:0.85rem;color:var(--text2)">竞价-1%~-3%低开→买入; 高开>3%→等回落</td>
+        </tr><tr class="guide-ok">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SH600280</td>
+            <td class="name">中央商场</td>
+            <td class="prob" style="color:#ff1744">31.4%</td>
+            <td class="risk-cell">✅ 强</td>
+            <td>封板质量好</td>
+            <td style="font-size:0.85rem;color:var(--text2)">竞价-1%~-3%低开→买入; 高开>3%→等回落</td>
+        </tr><tr class="guide-bad">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SZ002855</td>
+            <td class="name">捷荣技术</td>
+            <td class="prob" style="color:#ff1744">26.7%</td>
+            <td class="risk-cell">❌ 差</td>
+            <td>炸板5次</td>
+            <td style="font-size:0.85rem;color:var(--text2)">仅低吸入场(-2%~-4%), 高开不追</td>
+        </tr><tr class="guide-ok">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SH603316</td>
+            <td class="name">诚邦股份</td>
+            <td class="prob" style="color:#ff1744">25.6%</td>
+            <td class="risk-cell">✅ 强</td>
+            <td>封板质量好</td>
+            <td style="font-size:0.85rem;color:var(--text2)">竞价-1%~-3%低开→买入; 高开>3%→等回落</td>
+        </tr><tr class="guide-ok">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SZ000521</td>
+            <td class="name">长虹美菱</td>
+            <td class="prob" style="color:#ff1744">25.0%</td>
+            <td class="risk-cell">✅ 强</td>
+            <td>封板质量好</td>
+            <td style="font-size:0.85rem;color:var(--text2)">竞价-1%~-3%低开→买入; 高开>3%→等回落</td>
+        </tr><tr class="guide-ok">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SH603038</td>
+            <td class="name">华立股份</td>
+            <td class="prob" style="color:#ff1744">24.7%</td>
+            <td class="risk-cell">✅ 强</td>
+            <td>封板质量好</td>
+            <td style="font-size:0.85rem;color:var(--text2)">竞价-1%~-3%低开→买入; 高开>3%→等回落</td>
+        </tr><tr class="guide-ok">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SH605388</td>
+            <td class="name">均瑶健康</td>
+            <td class="prob" style="color:#ff1744">23.3%</td>
+            <td class="risk-cell">✅ 强</td>
+            <td>封板质量好</td>
+            <td style="font-size:0.85rem;color:var(--text2)">竞价-1%~-3%低开→买入; 高开>3%→等回落</td>
+        </tr><tr class="guide-ok">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SH603273</td>
+            <td class="name">天元智能</td>
+            <td class="prob" style="color:#ff1744">22.9%</td>
+            <td class="risk-cell">✅ 强</td>
+            <td>封板质量好</td>
+            <td style="font-size:0.85rem;color:var(--text2)">竞价-1%~-3%低开→买入; 高开>3%→等回落</td>
+        </tr><tr class="guide-ok">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SH601579</td>
+            <td class="name">会稽山</td>
+            <td class="prob" style="color:#ff1744">22.1%</td>
+            <td class="risk-cell">✅ 强</td>
+            <td>封板质量好</td>
+            <td style="font-size:0.85rem;color:var(--text2)">竞价-1%~-3%低开→买入; 高开>3%→等回落</td>
+        </tr><tr class="guide-bad">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SH600505</td>
+            <td class="name">西昌电力</td>
+            <td class="prob" style="color:#ff1744">22.0%</td>
+            <td class="risk-cell">❌ 差</td>
+            <td>炸板5次</td>
+            <td style="font-size:0.85rem;color:var(--text2)">仅低吸入场(-2%~-4%), 高开不追</td>
+        </tr><tr class="guide-ok">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SZ002786</td>
+            <td class="name">银宝山新</td>
+            <td class="prob" style="color:#ff1744">22.0%</td>
+            <td class="risk-cell">✅ 强</td>
+            <td>封板质量好</td>
+            <td style="font-size:0.85rem;color:var(--text2)">竞价-1%~-3%低开→买入; 高开>3%→等回落</td>
+        </tr><tr class="guide-ok">
+            <td style="text-align:center"><span class="guide-grade" style="background:#ff1744">S</span></td>
+            <td class="code">SZ002843</td>
+            <td class="name">泰嘉股份</td>
+            <td class="prob" style="color:#ff1744">22.0%</td>
+            <td class="risk-cell">✅ 强</td>
+            <td>封板质量好</td>
+            <td style="font-size:0.85rem;color:var(--text2)">竞价-1%~-3%低开→买入; 高开>3%→等回落</td>
+        </tr>
+        </tbody>
+    </table></div>
+    </div>
+</div>
+
+<div class="section">
+    <h2><span class="icon">📊</span> 等级分布</h2>
+    <div class="grade-dist">
+        <div class="grade-bar-wrap">
+            <div class="grade-count">15</div>
+            <div class="grade-bar" style="height:25.423728813559322%;background:#ff1744"></div>
+            <div class="grade-label" style="color:#ff1744">S</div>
+        </div><div class="grade-bar-wrap">
+            <div class="grade-count">21</div>
+            <div class="grade-bar" style="height:35.59322033898305%;background:#ff6d00"></div>
+            <div class="grade-label" style="color:#9a3412">A+</div>
+        </div><div class="grade-bar-wrap">
+            <div class="grade-count">59</div>
+            <div class="grade-bar" style="height:100.0%;background:#ff9100"></div>
+            <div class="grade-label" style="color:#9a3412">A</div>
+        </div><div class="grade-bar-wrap">
+            <div class="grade-count">13</div>
+            <div class="grade-bar" style="height:22.033898305084744%;background:#ffc400"></div>
+            <div class="grade-label" style="color:#9a6700">B+</div>
+        </div><div class="grade-bar-wrap">
+            <div class="grade-count">0</div>
+            <div class="grade-bar" style="height:4%;background:#aeea00"></div>
+            <div class="grade-label" style="color:#1a7f37">B</div>
+        </div><div class="grade-bar-wrap">
+            <div class="grade-count">0</div>
+            <div class="grade-bar" style="height:4%;background:#69f0ae"></div>
+            <div class="grade-label" style="color:#1a7f37">C</div>
+        </div><div class="grade-bar-wrap">
+            <div class="grade-count">0</div>
+            <div class="grade-bar" style="height:4%;background:#90a4ae"></div>
+            <div class="grade-label" style="color:#5b6570">D</div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h2><span class="icon">🏭</span> 行业分布 TOP10</h2>
+    <div class="industry-row">
+            <span class="industry-name">人形机器人</span>
+            <div class="industry-bar-bg"><div class="industry-bar" style="width:100.0%"></div></div>
+            <span class="industry-count">7</span>
+        </div><div class="industry-row">
+            <span class="industry-name">商业航天</span>
+            <div class="industry-bar-bg"><div class="industry-bar" style="width:42.857142857142854%"></div></div>
+            <span class="industry-count">3</span>
+        </div><div class="industry-row">
+            <span class="industry-name">百货零售</span>
+            <div class="industry-bar-bg"><div class="industry-bar" style="width:28.57142857142857%"></div></div>
+            <span class="industry-count">2</span>
+        </div><div class="industry-row">
+            <span class="industry-name">回购</span>
+            <div class="industry-bar-bg"><div class="industry-bar" style="width:28.57142857142857%"></div></div>
+            <span class="industry-count">2</span>
+        </div><div class="industry-row">
+            <span class="industry-name">可控核聚变</span>
+            <div class="industry-bar-bg"><div class="industry-bar" style="width:28.57142857142857%"></div></div>
+            <span class="industry-count">2</span>
+        </div><div class="industry-row">
+            <span class="industry-name">房地产</span>
+            <div class="industry-bar-bg"><div class="industry-bar" style="width:28.57142857142857%"></div></div>
+            <span class="industry-count">2</span>
+        </div><div class="industry-row">
+            <span class="industry-name">端侧AI</span>
+            <div class="industry-bar-bg"><div class="industry-bar" style="width:28.57142857142857%"></div></div>
+            <span class="industry-count">2</span>
+        </div><div class="industry-row">
+            <span class="industry-name">机器人轴承</span>
+            <div class="industry-bar-bg"><div class="industry-bar" style="width:28.57142857142857%"></div></div>
+            <span class="industry-count">2</span>
+        </div><div class="industry-row">
+            <span class="industry-name">餐饮</span>
+            <div class="industry-bar-bg"><div class="industry-bar" style="width:14.285714285714285%"></div></div>
+            <span class="industry-count">1</span>
+        </div><div class="industry-row">
+            <span class="industry-name">出售绿安生物</span>
+            <div class="industry-bar-bg"><div class="industry-bar" style="width:14.285714285714285%"></div></div>
+            <span class="industry-count">1</span>
+        </div>
+</div>
+
+<div class="section">
+    <h2><span class="icon">📋</span> 完整排名</h2>
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterGrade('all', this)">全部</button>
+        <button class="filter-btn" onclick="filterGrade('S', this)">S级</button>
+        <button class="filter-btn" onclick="filterGrade('A+', this)" style="--c:#ff6d00">A+级</button>
+        <button class="filter-btn" onclick="filterGrade('A', this)">A级</button>
+        <button class="filter-btn" onclick="filterGrade('B+', this)">B+级</button>
+        <button class="filter-btn" onclick="filterGrade('B', this)">B级</button>
+        <button class="copy-btn" onclick="copyCodes()">📋 复制代码</button>
+    </div>
+    <div class="table-wrap" style="max-height:600px;overflow-y:auto">
+    <div class="rpt-scroll"><table id="rankTable">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>代码</th>
+                <th>名称</th>
+                <th>等级</th>
+                <th>涨停概率</th>
+                <th>封板时间</th>
+                <th>炸板</th>
+                <th>封成比</th>
+                <th>流通市值</th>
+                <th>换手率</th>
+                <th>连板</th>
+                <th>行业</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="grade-s">
+            <td class="rank">1</td>
+            <td class="code">SZ000721</td>
+            <td class="name">西安饮食</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">43.3%</td>
+            <td>09:35</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>35.1亿</td>
+            <td>1.7%</td>
+            <td>2</td>
+            <td class="industry">餐饮</td>
+        </tr><tr class="grade-s">
+            <td class="rank">2</td>
+            <td class="code">SZ002868</td>
+            <td class="name">绿康生化</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">42.6%</td>
+            <td>09:35</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>21.4亿</td>
+            <td>1.3%</td>
+            <td>2</td>
+            <td class="industry">出售绿安生物</td>
+        </tr><tr class="grade-s">
+            <td class="rank">3</td>
+            <td class="code">SH600255</td>
+            <td class="name">鑫科材料</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">33.9%</td>
+            <td>09:35</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>51.3亿</td>
+            <td>2.1%</td>
+            <td>1</td>
+            <td class="industry">高速铜连接</td>
+        </tr><tr class="grade-s">
+            <td class="rank">4</td>
+            <td class="code">SZ002692</td>
+            <td class="name">远程股份</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">32.4%</td>
+            <td>09:35</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>26.5亿</td>
+            <td>1.0%</td>
+            <td>1</td>
+            <td class="industry">拟收购中复碳芯</td>
+        </tr><tr class="grade-s">
+            <td class="rank">5</td>
+            <td class="code">SH600280</td>
+            <td class="name">中央商场</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">31.4%</td>
+            <td>09:35</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>39.5亿</td>
+            <td>5.3%</td>
+            <td>2</td>
+            <td class="industry">百货零售</td>
+        </tr><tr class="grade-s">
+            <td class="rank">6</td>
+            <td class="code">SZ002855</td>
+            <td class="name">捷荣技术</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">26.7%</td>
+            <td>09:35</td>
+            <td>5</td>
+            <td>-%</td>
+            <td>35.5亿</td>
+            <td>14.5%</td>
+            <td>3</td>
+            <td class="industry">消费电子</td>
+        </tr><tr class="grade-s">
+            <td class="rank">7</td>
+            <td class="code">SH603316</td>
+            <td class="name">诚邦股份</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">25.6%</td>
+            <td>09:35</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>27.2亿</td>
+            <td>1.5%</td>
+            <td>1</td>
+            <td class="industry">半导体存储</td>
+        </tr><tr class="grade-s">
+            <td class="rank">8</td>
+            <td class="code">SZ000521</td>
+            <td class="name">长虹美菱</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">25.0%</td>
+            <td>09:36</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>53.1亿</td>
+            <td>9.2%</td>
+            <td>3</td>
+            <td class="industry">洗衣机新品</td>
+        </tr><tr class="grade-s">
+            <td class="rank">9</td>
+            <td class="code">SH603038</td>
+            <td class="name">华立股份</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">24.7%</td>
+            <td>09:36</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>42.5亿</td>
+            <td>14.3%</td>
+            <td>3</td>
+            <td class="industry">量子科技</td>
+        </tr><tr class="grade-s">
+            <td class="rank">10</td>
+            <td class="code">SH605388</td>
+            <td class="name">均瑶健康</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">23.3%</td>
+            <td>09:36</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>33.9亿</td>
+            <td>1.4%</td>
+            <td>1</td>
+            <td class="industry">益生菌</td>
+        </tr><tr class="grade-s">
+            <td class="rank">11</td>
+            <td class="code">SH603273</td>
+            <td class="name">天元智能</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">22.9%</td>
+            <td>09:41</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>31.1亿</td>
+            <td>3.0%</td>
+            <td>2</td>
+            <td class="industry">半导体阀门</td>
+        </tr><tr class="grade-s">
+            <td class="rank">12</td>
+            <td class="code">SH601579</td>
+            <td class="name">会稽山</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">22.1%</td>
+            <td>09:38</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>116.1亿</td>
+            <td>10.6%</td>
+            <td>2</td>
+            <td class="industry">中高档黄酒</td>
+        </tr><tr class="grade-s">
+            <td class="rank">13</td>
+            <td class="code">SH600505</td>
+            <td class="name">西昌电力</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">22.0%</td>
+            <td>09:44</td>
+            <td>5</td>
+            <td>-%</td>
+            <td>40.3亿</td>
+            <td>13.9%</td>
+            <td>1</td>
+            <td class="industry">水电</td>
+        </tr><tr class="grade-s">
+            <td class="rank">14</td>
+            <td class="code">SZ002786</td>
+            <td class="name">银宝山新</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">22.0%</td>
+            <td>09:39</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>31.5亿</td>
+            <td>1.1%</td>
+            <td>1</td>
+            <td class="industry">半导体装备</td>
+        </tr><tr class="grade-s">
+            <td class="rank">15</td>
+            <td class="code">SZ002843</td>
+            <td class="name">泰嘉股份</td>
+            <td class="grade-cell" style="background:rgba(255,23,68,0.12);color:#ff1744;font-weight:700">S</td>
+            <td class="prob" style="color:#ff1744">22.0%</td>
+            <td>09:38</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>42.4亿</td>
+            <td>5.8%</td>
+            <td>1</td>
+            <td class="industry">服务器电源</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">16</td>
+            <td class="code">SH603098</td>
+            <td class="name">森特股份</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">21.7%</td>
+            <td>09:37</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>54.6亿</td>
+            <td>0.6%</td>
+            <td>1</td>
+            <td class="industry">BIPV</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">17</td>
+            <td class="code">SZ000716</td>
+            <td class="name">黑芝麻</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">21.6%</td>
+            <td>09:36</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>44.5亿</td>
+            <td>10.2%</td>
+            <td>1</td>
+            <td class="industry">黑色食养</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">18</td>
+            <td class="code">SZ002467</td>
+            <td class="name">二六三</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">20.8%</td>
+            <td>09:37</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>63.1亿</td>
+            <td>4.0%</td>
+            <td>1</td>
+            <td class="industry">海缆</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">19</td>
+            <td class="code">SH603803</td>
+            <td class="name">瑞斯康达</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">20.8%</td>
+            <td>09:46</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>38.3亿</td>
+            <td>4.6%</td>
+            <td>1</td>
+            <td class="industry">智算交换机</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">20</td>
+            <td class="code">SZ000525</td>
+            <td class="name">红太阳</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">20.4%</td>
+            <td>09:42</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>63.0亿</td>
+            <td>12.4%</td>
+            <td>1</td>
+            <td class="industry">合成生物</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">21</td>
+            <td class="code">SZ001306</td>
+            <td class="name">夏厦精密</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">20.3%</td>
+            <td>14:40</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>39.3亿</td>
+            <td>5.9%</td>
+            <td>2</td>
+            <td class="industry">人形机器人</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">22</td>
+            <td class="code">SZ300991</td>
+            <td class="name">创益通</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">20.1%</td>
+            <td>09:49</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>26.7亿</td>
+            <td>8.4%</td>
+            <td>1</td>
+            <td class="industry">高速连接器</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">23</td>
+            <td class="code">SH603080</td>
+            <td class="name">新疆火炬</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">20.0%</td>
+            <td>10:58</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>33.8亿</td>
+            <td>11.4%</td>
+            <td>2</td>
+            <td class="industry">滚珠丝杠</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">24</td>
+            <td class="code">SH600467</td>
+            <td class="name">好当家</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">19.4%</td>
+            <td>09:50</td>
+            <td>4</td>
+            <td>-%</td>
+            <td>47.9亿</td>
+            <td>20.8%</td>
+            <td>1</td>
+            <td class="industry">海参全产业链</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">25</td>
+            <td class="code">SH605179</td>
+            <td class="name">一鸣食品</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">19.2%</td>
+            <td>09:39</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>78.9亿</td>
+            <td>5.6%</td>
+            <td>1</td>
+            <td class="industry">乳业</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">26</td>
+            <td class="code">SZ002086</td>
+            <td class="name">东方海洋</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">18.6%</td>
+            <td>09:43</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>92.3亿</td>
+            <td>32.9%</td>
+            <td>1</td>
+            <td class="industry">海洋养殖</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">27</td>
+            <td class="code">SZ301062</td>
+            <td class="name">上海艾录</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">18.4%</td>
+            <td>09:54</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>30.0亿</td>
+            <td>8.4%</td>
+            <td>1</td>
+            <td class="industry">封装散热资产收购</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">28</td>
+            <td class="code">SZ002331</td>
+            <td class="name">皖通科技</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">18.4%</td>
+            <td>09:56</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>31.2亿</td>
+            <td>5.8%</td>
+            <td>1</td>
+            <td class="industry">华为昇腾</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">29</td>
+            <td class="code">SH600391</td>
+            <td class="name">航发科技</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">18.2%</td>
+            <td>09:49</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>114.5亿</td>
+            <td>3.5%</td>
+            <td>1</td>
+            <td class="industry">航空发动机</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">30</td>
+            <td class="code">SZ000017</td>
+            <td class="name">深中华A</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">18.1%</td>
+            <td>09:55</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>25.1亿</td>
+            <td>6.3%</td>
+            <td>1</td>
+            <td class="industry">黄金珠宝</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">31</td>
+            <td class="code">SZ002131</td>
+            <td class="name">利欧股份</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">18.1%</td>
+            <td>09:47</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>271.7亿</td>
+            <td>7.9%</td>
+            <td>1</td>
+            <td class="industry">回购注销</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">32</td>
+            <td class="code">SZ002897</td>
+            <td class="name">意华股份</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">18.0%</td>
+            <td>09:50</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>97.0亿</td>
+            <td>10.7%</td>
+            <td>1</td>
+            <td class="industry">铜缆高速连接</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">33</td>
+            <td class="code">SZ000668</td>
+            <td class="name">荣丰控股</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">17.8%</td>
+            <td>09:59</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>19.5亿</td>
+            <td>2.9%</td>
+            <td>1</td>
+            <td class="industry">跨境物流</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">34</td>
+            <td class="code">SZ000889</td>
+            <td class="name">中嘉博创</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">17.6%</td>
+            <td>09:53</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>35.6亿</td>
+            <td>14.7%</td>
+            <td>1</td>
+            <td class="industry">算力销售</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">35</td>
+            <td class="code">SZ002456</td>
+            <td class="name">欧菲光</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">17.1%</td>
+            <td>09:59</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>191.7亿</td>
+            <td>4.2%</td>
+            <td>1</td>
+            <td class="industry">机器视觉</td>
+        </tr><tr class="grade-aplus">
+            <td class="rank">36</td>
+            <td class="code">SZ300695</td>
+            <td class="name">兆丰股份</td>
+            <td class="grade-cell" style="background:rgba(255,109,0,0.12);color:#9a3412;font-weight:700">A+</td>
+            <td class="prob" style="color:#9a3412">17.0%</td>
+            <td>10:05</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>70.0亿</td>
+            <td>6.2%</td>
+            <td>1</td>
+            <td class="industry">人形机器人</td>
+        </tr><tr class="grade-a">
+            <td class="rank">37</td>
+            <td class="code">SH603360</td>
+            <td class="name">百傲化学</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">17.0%</td>
+            <td>09:51</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>72.9亿</td>
+            <td>4.2%</td>
+            <td>1</td>
+            <td class="industry">回购</td>
+        </tr><tr class="grade-a">
+            <td class="rank">38</td>
+            <td class="code">SH603040</td>
+            <td class="name">新坐标</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">17.0%</td>
+            <td>11:19</td>
+            <td>4</td>
+            <td>-%</td>
+            <td>86.4亿</td>
+            <td>5.9%</td>
+            <td>2</td>
+            <td class="industry">机器人丝杠</td>
+        </tr><tr class="grade-a">
+            <td class="rank">39</td>
+            <td class="code">SZ002735</td>
+            <td class="name">王子新材</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">16.9%</td>
+            <td>10:38</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>28.9亿</td>
+            <td>15.8%</td>
+            <td>1</td>
+            <td class="industry">可控核聚变</td>
+        </tr><tr class="grade-a">
+            <td class="rank">40</td>
+            <td class="code">SH603169</td>
+            <td class="name">兰石重装</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">16.6%</td>
+            <td>09:57</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>79.0亿</td>
+            <td>5.7%</td>
+            <td>1</td>
+            <td class="industry">换热器</td>
+        </tr><tr class="grade-a">
+            <td class="rank">41</td>
+            <td class="code">SZ002297</td>
+            <td class="name">博云新材</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">16.6%</td>
+            <td>10:02</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>76.9亿</td>
+            <td>4.9%</td>
+            <td>1</td>
+            <td class="industry">大飞机</td>
+        </tr><tr class="grade-a">
+            <td class="rank">42</td>
+            <td class="code">SZ002272</td>
+            <td class="name">川润股份</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">16.5%</td>
+            <td>09:55</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>60.0亿</td>
+            <td>18.6%</td>
+            <td>1</td>
+            <td class="industry">算力液冷</td>
+        </tr><tr class="grade-a">
+            <td class="rank">43</td>
+            <td class="code">SZ002268</td>
+            <td class="name">电科网安</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">16.1%</td>
+            <td>14:25</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>172.9亿</td>
+            <td>19.3%</td>
+            <td>4</td>
+            <td class="industry">抗量子密码</td>
+        </tr><tr class="grade-a">
+            <td class="rank">44</td>
+            <td class="code">SH603178</td>
+            <td class="name">圣龙股份</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">15.8%</td>
+            <td>10:41</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>33.5亿</td>
+            <td>4.2%</td>
+            <td>1</td>
+            <td class="industry">机器人关节驱动</td>
+        </tr><tr class="grade-a">
+            <td class="rank">45</td>
+            <td class="code">SH603112</td>
+            <td class="name">华翔股份</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">15.6%</td>
+            <td>11:07</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>102.5亿</td>
+            <td>7.3%</td>
+            <td>2</td>
+            <td class="industry">机器人零部件</td>
+        </tr><tr class="grade-a">
+            <td class="rank">46</td>
+            <td class="code">SH603036</td>
+            <td class="name">如通股份</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">15.5%</td>
+            <td>10:38</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>31.1亿</td>
+            <td>4.5%</td>
+            <td>1</td>
+            <td class="industry">油气钻采装备</td>
+        </tr><tr class="grade-a">
+            <td class="rank">47</td>
+            <td class="code">SZ300696</td>
+            <td class="name">爱乐达</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">15.2%</td>
+            <td>10:07</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>43.1亿</td>
+            <td>6.2%</td>
+            <td>1</td>
+            <td class="industry">航空零部件</td>
+        </tr><tr class="grade-a">
+            <td class="rank">48</td>
+            <td class="code">SH603466</td>
+            <td class="name">风语筑</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">15.1%</td>
+            <td>10:06</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>94.9亿</td>
+            <td>15.6%</td>
+            <td>1</td>
+            <td class="industry">物理AI</td>
+        </tr><tr class="grade-a">
+            <td class="rank">49</td>
+            <td class="code">SH603051</td>
+            <td class="name">鹿山新材</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">15.0%</td>
+            <td>10:12</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>43.4亿</td>
+            <td>8.0%</td>
+            <td>1</td>
+            <td class="industry">电子皮肤</td>
+        </tr><tr class="grade-a">
+            <td class="rank">50</td>
+            <td class="code">SH600173</td>
+            <td class="name">卧龙新能</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">14.9%</td>
+            <td>11:26</td>
+            <td>4</td>
+            <td>-%</td>
+            <td>34.0亿</td>
+            <td>3.0%</td>
+            <td>1</td>
+            <td class="industry">风光储氢</td>
+        </tr><tr class="grade-a">
+            <td class="rank">51</td>
+            <td class="code">SH600708</td>
+            <td class="name">光明地产</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">14.9%</td>
+            <td>10:50</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>47.4亿</td>
+            <td>1.8%</td>
+            <td>0</td>
+            <td class="industry">房地产</td>
+        </tr><tr class="grade-a">
+            <td class="rank">52</td>
+            <td class="code">SZ000526</td>
+            <td class="name">学大教育</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">14.9%</td>
+            <td>10:50</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>39.2亿</td>
+            <td>5.4%</td>
+            <td>1</td>
+            <td class="industry">回购</td>
+        </tr><tr class="grade-a">
+            <td class="rank">53</td>
+            <td class="code">SH603001</td>
+            <td class="name">奥康国际</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">14.9%</td>
+            <td>10:37</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>37.5亿</td>
+            <td>4.3%</td>
+            <td>1</td>
+            <td class="industry">皮鞋皮具</td>
+        </tr><tr class="grade-a">
+            <td class="rank">54</td>
+            <td class="code">SZ002338</td>
+            <td class="name">奥普光电</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">14.8%</td>
+            <td>10:06</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>97.8亿</td>
+            <td>3.5%</td>
+            <td>1</td>
+            <td class="industry">长春光机所背景</td>
+        </tr><tr class="grade-a">
+            <td class="rank">55</td>
+            <td class="code">SZ001337</td>
+            <td class="name">四川黄金</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">14.8%</td>
+            <td>10:11</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>156.9亿</td>
+            <td>3.7%</td>
+            <td>1</td>
+            <td class="industry">黄金采选</td>
+        </tr><tr class="grade-a">
+            <td class="rank">56</td>
+            <td class="code">SH600510</td>
+            <td class="name">黑牡丹</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">14.8%</td>
+            <td>10:21</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>84.7亿</td>
+            <td>1.7%</td>
+            <td>1</td>
+            <td class="industry">地产政策</td>
+        </tr><tr class="grade-a">
+            <td class="rank">57</td>
+            <td class="code">SH603011</td>
+            <td class="name">合锻智能</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">14.7%</td>
+            <td>10:17</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>90.7亿</td>
+            <td>8.0%</td>
+            <td>1</td>
+            <td class="industry">核聚变</td>
+        </tr><tr class="grade-a">
+            <td class="rank">58</td>
+            <td class="code">SH603663</td>
+            <td class="name">三祥新材</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">14.6%</td>
+            <td>10:36</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>175.5亿</td>
+            <td>2.7%</td>
+            <td>1</td>
+            <td class="industry">锆铪分离</td>
+        </tr><tr class="grade-a">
+            <td class="rank">59</td>
+            <td class="code">SH605122</td>
+            <td class="name">四方新材</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">14.5%</td>
+            <td>10:59</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>19.7亿</td>
+            <td>5.1%</td>
+            <td>1</td>
+            <td class="industry">混凝土</td>
+        </tr><tr class="grade-a">
+            <td class="rank">60</td>
+            <td class="code">SZ001280</td>
+            <td class="name">中国铀业</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">14.5%</td>
+            <td>10:37</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>312.5亿</td>
+            <td>2.1%</td>
+            <td>1</td>
+            <td class="industry">天然铀</td>
+        </tr><tr class="grade-a">
+            <td class="rank">61</td>
+            <td class="code">SZ000506</td>
+            <td class="name">招金黄金</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">14.5%</td>
+            <td>10:43</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>136.0亿</td>
+            <td>9.2%</td>
+            <td>1</td>
+            <td class="industry">黄金</td>
+        </tr><tr class="grade-a">
+            <td class="rank">62</td>
+            <td class="code">SH603990</td>
+            <td class="name">麦迪科技</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">14.5%</td>
+            <td>10:27</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>60.6亿</td>
+            <td>5.9%</td>
+            <td>1</td>
+            <td class="industry">康养机器人</td>
+        </tr><tr class="grade-a">
+            <td class="rank">63</td>
+            <td class="code">SH600418</td>
+            <td class="name">江淮汽车</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">14.4%</td>
+            <td>10:38</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>431.4亿</td>
+            <td>5.0%</td>
+            <td>1</td>
+            <td class="industry">尊界</td>
+        </tr><tr class="grade-a">
+            <td class="rank">64</td>
+            <td class="code">SZ002069</td>
+            <td class="name">獐子岛</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.9%</td>
+            <td>11:03</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>30.3亿</td>
+            <td>11.0%</td>
+            <td>1</td>
+            <td class="industry">水产养殖</td>
+        </tr><tr class="grade-a">
+            <td class="rank">65</td>
+            <td class="code">SH603009</td>
+            <td class="name">北特科技</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.7%</td>
+            <td>11:03</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>234.3亿</td>
+            <td>4.8%</td>
+            <td>1</td>
+            <td class="industry">人形机器人丝杠</td>
+        </tr><tr class="grade-a">
+            <td class="rank">66</td>
+            <td class="code">SH603270</td>
+            <td class="name">金帝股份</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.6%</td>
+            <td>14:24</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>30.4亿</td>
+            <td>9.8%</td>
+            <td>1</td>
+            <td class="industry">人形机器人</td>
+        </tr><tr class="grade-a">
+            <td class="rank">67</td>
+            <td class="code">SH600838</td>
+            <td class="name">上海九百</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.5%</td>
+            <td>11:01</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>37.4亿</td>
+            <td>12.3%</td>
+            <td>1</td>
+            <td class="industry">商贸零售</td>
+        </tr><tr class="grade-a">
+            <td class="rank">68</td>
+            <td class="code">SH688613</td>
+            <td class="name">奥精医疗</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.4%</td>
+            <td>10:51</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>9.6亿</td>
+            <td>15.2%</td>
+            <td>1</td>
+            <td class="industry">人工骨修复</td>
+        </tr><tr class="grade-a">
+            <td class="rank">69</td>
+            <td class="code">SH600712</td>
+            <td class="name">南宁百货</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.4%</td>
+            <td>13:47</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>24.4亿</td>
+            <td>5.3%</td>
+            <td>1</td>
+            <td class="industry">百货零售</td>
+        </tr><tr class="grade-a">
+            <td class="rank">70</td>
+            <td class="code">SZ002819</td>
+            <td class="name">东方中科</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.4%</td>
+            <td>11:20</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>50.9亿</td>
+            <td>5.3%</td>
+            <td>1</td>
+            <td class="industry">具身智能测试</td>
+        </tr><tr class="grade-a">
+            <td class="rank">71</td>
+            <td class="code">SZ002997</td>
+            <td class="name">瑞鹄模具</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.4%</td>
+            <td>11:24</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>48.3亿</td>
+            <td>3.0%</td>
+            <td>1</td>
+            <td class="industry">机器人</td>
+        </tr><tr class="grade-a">
+            <td class="rank">72</td>
+            <td class="code">SH603068</td>
+            <td class="name">博通集成</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.4%</td>
+            <td>11:06</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>49.4亿</td>
+            <td>4.3%</td>
+            <td>1</td>
+            <td class="industry">端侧AI</td>
+        </tr><tr class="grade-a">
+            <td class="rank">73</td>
+            <td class="code">SZ001223</td>
+            <td class="name">欧克科技</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.4%</td>
+            <td>14:03</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>24.8亿</td>
+            <td>3.4%</td>
+            <td>1</td>
+            <td class="industry">PCB设备</td>
+        </tr><tr class="grade-a">
+            <td class="rank">74</td>
+            <td class="code">SH600592</td>
+            <td class="name">龙溪股份</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.3%</td>
+            <td>11:07</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>57.9亿</td>
+            <td>3.1%</td>
+            <td>1</td>
+            <td class="industry">人形机器人</td>
+        </tr><tr class="grade-a">
+            <td class="rank">75</td>
+            <td class="code">SH600664</td>
+            <td class="name">哈药股份</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.3%</td>
+            <td>10:59</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>129.4亿</td>
+            <td>14.6%</td>
+            <td>1</td>
+            <td class="industry">创新药</td>
+        </tr><tr class="grade-a">
+            <td class="rank">76</td>
+            <td class="code">SZ002899</td>
+            <td class="name">英派斯</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.0%</td>
+            <td>13:44</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>26.1亿</td>
+            <td>4.8%</td>
+            <td>1</td>
+            <td class="industry">健身器材</td>
+        </tr><tr class="grade-a">
+            <td class="rank">77</td>
+            <td class="code">SZ001282</td>
+            <td class="name">三联锻造</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.0%</td>
+            <td>14:23</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>24.4亿</td>
+            <td>4.5%</td>
+            <td>1</td>
+            <td class="industry">可转债注册获批</td>
+        </tr><tr class="grade-a">
+            <td class="rank">78</td>
+            <td class="code">SZ002849</td>
+            <td class="name">威星智能</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.0%</td>
+            <td>11:25</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>31.4亿</td>
+            <td>3.5%</td>
+            <td>1</td>
+            <td class="industry">星闪</td>
+        </tr><tr class="grade-a">
+            <td class="rank">79</td>
+            <td class="code">SZ000788</td>
+            <td class="name">北大医药</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">13.0%</td>
+            <td>14:16</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>33.9亿</td>
+            <td>8.1%</td>
+            <td>1</td>
+            <td class="industry">医药工业</td>
+        </tr><tr class="grade-a">
+            <td class="rank">80</td>
+            <td class="code">SH603978</td>
+            <td class="name">深圳新星</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.9%</td>
+            <td>11:15</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>41.1亿</td>
+            <td>3.0%</td>
+            <td>1</td>
+            <td class="industry">商业航天</td>
+        </tr><tr class="grade-a">
+            <td class="rank">81</td>
+            <td class="code">SZ002696</td>
+            <td class="name">百洋股份</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.9%</td>
+            <td>13:43</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>23.1亿</td>
+            <td>16.4%</td>
+            <td>1</td>
+            <td class="industry">水产加工</td>
+        </tr><tr class="grade-a">
+            <td class="rank">82</td>
+            <td class="code">SH603396</td>
+            <td class="name">金辰股份</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.8%</td>
+            <td>13:54</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>36.2亿</td>
+            <td>5.8%</td>
+            <td>1</td>
+            <td class="industry">钙钛矿叠层</td>
+        </tr><tr class="grade-a">
+            <td class="rank">83</td>
+            <td class="code">SZ002164</td>
+            <td class="name">宁波东力</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.8%</td>
+            <td>13:17</td>
+            <td>3</td>
+            <td>-%</td>
+            <td>120.3亿</td>
+            <td>17.7%</td>
+            <td>1</td>
+            <td class="industry">精密减速器</td>
+        </tr><tr class="grade-a">
+            <td class="rank">84</td>
+            <td class="code">SH688669</td>
+            <td class="name">聚石化学</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.6%</td>
+            <td>14:48</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>42.7亿</td>
+            <td>6.7%</td>
+            <td>1</td>
+            <td class="industry">改性塑料</td>
+        </tr><tr class="grade-a">
+            <td class="rank">85</td>
+            <td class="code">SZ002955</td>
+            <td class="name">鸿合科技</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.6%</td>
+            <td>11:22</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>62.8亿</td>
+            <td>4.7%</td>
+            <td>1</td>
+            <td class="industry">智芯布局</td>
+        </tr><tr class="grade-a">
+            <td class="rank">86</td>
+            <td class="code">SZ301226</td>
+            <td class="name">祥明智能</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.5%</td>
+            <td>13:41</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>33.5亿</td>
+            <td>4.8%</td>
+            <td>1</td>
+            <td class="industry">机器人关节模组</td>
+        </tr><tr class="grade-a">
+            <td class="rank">87</td>
+            <td class="code">SH600990</td>
+            <td class="name">四创电子</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.4%</td>
+            <td>13:07</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>42.9亿</td>
+            <td>3.1%</td>
+            <td>1</td>
+            <td class="industry">低空经济</td>
+        </tr><tr class="grade-a">
+            <td class="rank">88</td>
+            <td class="code">SZ002045</td>
+            <td class="name">国光电器</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.4%</td>
+            <td>11:29</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>51.6亿</td>
+            <td>6.0%</td>
+            <td>1</td>
+            <td class="industry">股权激励</td>
+        </tr><tr class="grade-a">
+            <td class="rank">89</td>
+            <td class="code">SH603897</td>
+            <td class="name">长城科技</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.4%</td>
+            <td>13:19</td>
+            <td>2</td>
+            <td>-%</td>
+            <td>52.0亿</td>
+            <td>4.3%</td>
+            <td>1</td>
+            <td class="industry">机器人应用</td>
+        </tr><tr class="grade-a">
+            <td class="rank">90</td>
+            <td class="code">SZ300809</td>
+            <td class="name">华辰装备</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.4%</td>
+            <td>13:11</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>32.1亿</td>
+            <td>10.3%</td>
+            <td>1</td>
+            <td class="industry">人形机器人</td>
+        </tr><tr class="grade-a">
+            <td class="rank">91</td>
+            <td class="code">SZ000573</td>
+            <td class="name">粤宏远Ａ</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.4%</td>
+            <td>14:46</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>26.2亿</td>
+            <td>5.7%</td>
+            <td>1</td>
+            <td class="industry">人形机器人</td>
+        </tr><tr class="grade-a">
+            <td class="rank">92</td>
+            <td class="code">SZ002811</td>
+            <td class="name">郑中设计</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.3%</td>
+            <td>13:34</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>37.9亿</td>
+            <td>7.3%</td>
+            <td>1</td>
+            <td class="industry">AI应用</td>
+        </tr><tr class="grade-a">
+            <td class="rank">93</td>
+            <td class="code">SZ002123</td>
+            <td class="name">梦网科技</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.3%</td>
+            <td>13:46</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>54.8亿</td>
+            <td>4.8%</td>
+            <td>1</td>
+            <td class="industry">重载无人机</td>
+        </tr><tr class="grade-a">
+            <td class="rank">94</td>
+            <td class="code">SH600460</td>
+            <td class="name">士兰微</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.2%</td>
+            <td>11:33</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>407.5亿</td>
+            <td>2.6%</td>
+            <td>1</td>
+            <td class="industry">车规半导体</td>
+        </tr><tr class="grade-a">
+            <td class="rank">95</td>
+            <td class="code">SZ002531</td>
+            <td class="name">天顺风能</td>
+            <td class="grade-cell" style="background:rgba(255,145,0,0.10);color:#9a3412;font-weight:700">A</td>
+            <td class="prob" style="color:#9a3412">12.1%</td>
+            <td>11:22</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>100.1亿</td>
+            <td>6.0%</td>
+            <td>1</td>
+            <td class="industry">实控人解除留置</td>
+        </tr><tr class="grade-bplus">
+            <td class="rank">96</td>
+            <td class="code">SZ002708</td>
+            <td class="name">光洋股份</td>
+            <td class="grade-cell" style="background:rgba(255,196,0,0.10);color:#9a6700;font-weight:700">B+</td>
+            <td class="prob" style="color:#9a6700">11.8%</td>
+            <td>11:08</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>159.2亿</td>
+            <td>12.2%</td>
+            <td>1</td>
+            <td class="industry">机器人轴承</td>
+        </tr><tr class="grade-bplus">
+            <td class="rank">97</td>
+            <td class="code">SH600835</td>
+            <td class="name">上海机电</td>
+            <td class="grade-cell" style="background:rgba(255,196,0,0.10);color:#9a6700;font-weight:700">B+</td>
+            <td class="prob" style="color:#9a6700">11.7%</td>
+            <td>13:58</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>135.8亿</td>
+            <td>1.8%</td>
+            <td>1</td>
+            <td class="industry">人形机器人</td>
+        </tr><tr class="grade-bplus">
+            <td class="rank">98</td>
+            <td class="code">SH688787</td>
+            <td class="name">海天瑞声</td>
+            <td class="grade-cell" style="background:rgba(255,196,0,0.10);color:#9a6700;font-weight:700">B+</td>
+            <td class="prob" style="color:#9a6700">11.6%</td>
+            <td>11:16</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>67.3亿</td>
+            <td>10.6%</td>
+            <td>1</td>
+            <td class="industry">具身智能数据</td>
+        </tr><tr class="grade-bplus">
+            <td class="rank">99</td>
+            <td class="code">SZ002149</td>
+            <td class="name">西部材料</td>
+            <td class="grade-cell" style="background:rgba(255,196,0,0.10);color:#9a6700;font-weight:700">B+</td>
+            <td class="prob" style="color:#9a6700">11.6%</td>
+            <td>11:26</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>150.3亿</td>
+            <td>8.2%</td>
+            <td>1</td>
+            <td class="industry">可控核聚变</td>
+        </tr><tr class="grade-bplus">
+            <td class="rank">100</td>
+            <td class="code">SH600360</td>
+            <td class="name">华微电子</td>
+            <td class="grade-cell" style="background:rgba(255,196,0,0.10);color:#9a6700;font-weight:700">B+</td>
+            <td class="prob" style="color:#9a6700">11.5%</td>
+            <td>11:33</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>92.0亿</td>
+            <td>10.3%</td>
+            <td>1</td>
+            <td class="industry">功率半导体</td>
+        </tr><tr class="grade-bplus">
+            <td class="rank">101</td>
+            <td class="code">SH600162</td>
+            <td class="name">香江控股</td>
+            <td class="grade-cell" style="background:rgba(255,196,0,0.10);color:#9a6700;font-weight:700">B+</td>
+            <td class="prob" style="color:#9a6700">11.4%</td>
+            <td>13:05</td>
+            <td>1</td>
+            <td>-%</td>
+            <td>116.4亿</td>
+            <td>3.9%</td>
+            <td>1</td>
+            <td class="industry">数据中心服务</td>
+        </tr><tr class="grade-bplus">
+            <td class="rank">102</td>
+            <td class="code">SH603893</td>
+            <td class="name">瑞芯微</td>
+            <td class="grade-cell" style="background:rgba(255,196,0,0.10);color:#9a6700;font-weight:700">B+</td>
+            <td class="prob" style="color:#9a6700">11.2%</td>
+            <td>11:06</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>1029.0亿</td>
+            <td>4.1%</td>
+            <td>1</td>
+            <td class="industry">端侧AI</td>
+        </tr><tr class="grade-bplus">
+            <td class="rank">103</td>
+            <td class="code">SZ000678</td>
+            <td class="name">襄阳轴承</td>
+            <td class="grade-cell" style="background:rgba(255,196,0,0.10);color:#9a6700;font-weight:700">B+</td>
+            <td class="prob" style="color:#9a6700">11.2%</td>
+            <td>11:08</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>80.3亿</td>
+            <td>16.3%</td>
+            <td>1</td>
+            <td class="industry">机器人轴承</td>
+        </tr><tr class="grade-bplus">
+            <td class="rank">104</td>
+            <td class="code">SZ000547</td>
+            <td class="name">航天发展</td>
+            <td class="grade-cell" style="background:rgba(255,196,0,0.10);color:#9a6700;font-weight:700">B+</td>
+            <td class="prob" style="color:#9a6700">10.7%</td>
+            <td>13:55</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>180.1亿</td>
+            <td>7.6%</td>
+            <td>1</td>
+            <td class="industry">商业航天</td>
+        </tr><tr class="grade-bplus">
+            <td class="rank">105</td>
+            <td class="code">SZ002208</td>
+            <td class="name">合肥城建</td>
+            <td class="grade-cell" style="background:rgba(255,196,0,0.10);color:#9a6700;font-weight:700">B+</td>
+            <td class="prob" style="color:#9a6700">10.7%</td>
+            <td>13:47</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>61.6亿</td>
+            <td>6.0%</td>
+            <td>1</td>
+            <td class="industry">房地产</td>
+        </tr><tr class="grade-bplus">
+            <td class="rank">106</td>
+            <td class="code">SH688449</td>
+            <td class="name">联芸科技</td>
+            <td class="grade-cell" style="background:rgba(255,196,0,0.10);color:#9a6700;font-weight:700">B+</td>
+            <td class="prob" style="color:#9a6700">10.5%</td>
+            <td>14:31</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>124.8亿</td>
+            <td>6.7%</td>
+            <td>1</td>
+            <td class="industry">存储主控</td>
+        </tr><tr class="grade-bplus">
+            <td class="rank">107</td>
+            <td class="code">SH600343</td>
+            <td class="name">航天动力</td>
+            <td class="grade-cell" style="background:rgba(255,196,0,0.10);color:#9a6700;font-weight:700">B+</td>
+            <td class="prob" style="color:#9a6700">10.2%</td>
+            <td>14:46</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>100.6亿</td>
+            <td>5.7%</td>
+            <td>1</td>
+            <td class="industry">液体火箭发动机</td>
+        </tr><tr class="grade-bplus">
+            <td class="rank">108</td>
+            <td class="code">SH600879</td>
+            <td class="name">航天电子</td>
+            <td class="grade-cell" style="background:rgba(255,196,0,0.10);color:#9a6700;font-weight:700">B+</td>
+            <td class="prob" style="color:#9a6700">10.2%</td>
+            <td>14:35</td>
+            <td>0</td>
+            <td>-%</td>
+            <td>402.2亿</td>
+            <td>4.0%</td>
+            <td>1</td>
+            <td class="industry">商业航天</td>
+        </tr>
+        </tbody>
+    </table></div>
+    </div>
+</div>
+
+<footer>
+    <p>涨停次日ML预测系统 | 模型：RF+GBDT融合 · Isotonic校准 | AUC:0.684</p>
+    <p style="margin-top:4px">⚠️ 仅供研究参考，不构成投资建议 | 数据来源：首板涨停数据</p>
+    <p style="margin-top:8px">上次更新：2026-12-08 16:17</p>
+</footer>
+</div>
+
+<script>
+function filterGrade(grade, btn) {
+    var btns = document.querySelectorAll('.filter-btn');
+    for (var i = 0; i < btns.length; i++) { btns[i].classList.remove('active'); }
+    btn.classList.add('active');
+    var rows = document.querySelectorAll('#rankTable tbody tr');
+    for (var i = 0; i < rows.length; i++) {
+        if (grade === 'all') {
+            rows[i].style.display = '';
+        } else {
+            var cell = rows[i].querySelector('.grade-cell');
+            if (cell && cell.textContent.trim() === grade) {
+                rows[i].style.display = '';
+            } else {
+                rows[i].style.display = 'none';
+            }
+        }
+    }
+}
+
+function showToast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) {
+        t = document.createElement('div');
+        t.id = 'toast';
+        t.className = 'toast';
+        document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function() { t.classList.remove('show'); }, 2000);
+}
+
+function copyCodes() {
+    var rows = document.querySelectorAll('#rankTable tbody tr');
+    var codes = [];
+    for (var i = 0; i < rows.length; i++) {
+        if (rows[i].style.display === 'none') continue;
+        var codeCell = rows[i].querySelector('.code');
+        if (codeCell) {
+            var c = codeCell.textContent.trim();
+            c = c.replace(/^(SZ|SH|sz|sh)/, '');
+            codes.push(c);
+        }
+    }
+    if (codes.length === 0) {
+        showToast('没有可复制的股票');
+        return;
+    }
+    var text = codes.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+            showToast('已复制 ' + codes.length + ' 只股票代码');
+        }).catch(function() {
+            fallbackCopy(text, codes.length);
+        });
+    } else {
+        fallbackCopy(text, codes.length);
+    }
+}
+
+function fallbackCopy(text, count) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('已复制 ' + count + ' 只股票代码');
+}
+</script>
+<div id="toast" class="toast"></div>
+<!--rp:start--><style>.rp-back{position:fixed;right:16px;bottom:16px;z-index:9998;padding:8px 15px;border-radius:20px;background:rgba(255,255,255,.95);border:1px solid #d8dee4;color:#5b6570;font-size:13px;text-decoration:none;font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.12);transition:all .2s}.rp-back:hover{color:#0a66c2;border-color:#0a66c2;text-decoration:none}</style><a class="rp-back" href="../index.html" title="返回目录页">← 目录</a><!--rp:end--></body>
+</html>
