@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9:25竞价打板 · 收盘反查 20261221</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --border:#d8dee4;
+    --fg:#1f2328; --muted:#5b6570; --up:#cf222e; --down:#1a7f37;
+    --accent:#0969da; --warn:#9a6700; --warnbg:#fff8c5;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.6;padding:24px 16px 60px;}
+  .wrap{max-width:1080px;margin:0 auto;}
+  h1{font-size:22px;margin:0 0 4px;}
+  h2{font-size:16px;margin:28px 0 12px;padding-left:10px;border-left:4px solid var(--accent);}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:20px;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 12px;text-align:center;}
+  .card .k{color:var(--muted);font-size:12px;}
+  .card .v{font-size:24px;font-weight:700;margin-top:4px;}
+  .card .u{color:var(--up);} .card .d{color:var(--down);} .card .n{color:var(--fg);}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:10px 0;}
+  .note{background:var(--warnbg);border:1px solid #d4a72c;border-radius:8px;padding:12px 14px;color:#5a4700;font-size:13px;}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:13px;}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;}
+  th{background:#eef1f4;color:var(--muted);font-weight:600;}
+  tr:last-child td{border-bottom:none;}
+  .up{color:var(--up);font-weight:600;} .down{color:var(--down);font-weight:600;}
+  .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;font-weight:600;}
+  .hit{background:#ffe3e3;color:var(--up);} .miss{background:#daf3e0;color:var(--down);}
+  .neutral{background:#eef1f4;color:var(--muted);} .kill{background:#fff0d4;color:var(--warn);}
+  ul{margin:8px 0;padding-left:20px;} li{margin:5px 0;}
+  .small{font-size:12px;color:var(--muted);}
+  .flex{display:flex;gap:12px;flex-wrap:wrap;}
+  .flex>div{flex:1;min-width:280px;}
+</style>
+<!--rp:start--><style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{line-height:1.8}img{max-width:100%;height:auto}.rpt-nav{position:sticky;top:0;z-index:60;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 6px;margin:0 0 22px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #d8dee4;font-family:-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.6}.rpt-nav a{font-size:.86em;padding:6px 14px;border:1px solid #d8dee4;border-radius:8px;color:#1f2328;background:#fff;text-decoration:none;transition:all .2s;white-space:nowrap}.rpt-nav a:hover{background:rgba(10,102,194,.08);border-color:#0a66c2;text-decoration:none}.rpt-nav a.active{background:#0a66c2;color:#fff;border-color:#0a66c2;font-weight:600}.rpt-nav.canvas{position:static;margin:0;border-radius:0;border-left:0;border-right:0;border-top:0;box-shadow:0 2px 10px rgba(0,0,0,.08);flex:0 0 auto}body:has(>.rpt-nav.canvas){display:flex;flex-direction:column;height:100vh;overflow:hidden;padding:0}body:has(>.rpt-nav.canvas)>.app{flex:1 1 0;min-height:0;height:auto}@media(max-width:760px){.rpt-nav{padding:8px 4px;gap:5px;margin-bottom:16px}.rpt-nav a{padding:5px 10px;font-size:.8em}}@media(max-width:760px){html,body{max-width:100%;overflow-x:hidden}.rpt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}table{max-width:100%}th,td{padding:5px 6px}img,svg,video,iframe,pre{max-width:100%;height:auto}body{overflow-wrap:anywhere;word-break:break-word}h1{font-size:20px}h2{font-size:16px}h3{font-size:15px}}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#c9d1d9;border-radius:6px}::-webkit-scrollbar-track{background:transparent}</style><!--rp:end--></head>
+<body><!--rptnav:start--><div class="rpt-nav"><a href="../index.html">🏠 首页</a><a href="../index.html#latest">📅 最新</a><a href="../index.html#archive">🗂️ 历史归档</a><a href="../auction/index.html" class="active" title="竞价反查 列表">🔍 竞价反查</a></div><!--rptnav:end-->
+<div class="wrap">
+
+  <h1>9:25 竞价打板 · 收盘反查报告</h1>
+  <div class="sub">交易日 T=20261221 ｜ 候选池基准 T_PREV=20261218（date 匹配 ✅，prepare 09:25:06 在窗，report 存在 → 全量版） ｜ 生成于 15:46</div>
+
+  <h2>一、核心指标卡</h2>
+  <div class="cards">
+    <div class="card"><div class="k">交易日</div><div class="v n" style="font-size:18px">20261221</div></div>
+    <div class="card"><div class="k">候选池总数</div><div class="v n">50</div></div>
+    <div class="card"><div class="k">今日晋级数</div><div class="v up">9</div></div>
+    <div class="card"><div class="k">晋级率</div><div class="v up">18.0%</div></div>
+    <div class="card"><div class="k">扫描筛出数</div><div class="v n">2</div></div>
+    <div class="card"><div class="k">筛出命中封板</div><div class="v up">1</div></div>
+    <div class="card"><div class="k">过滤误杀数</div><div class="v" style="color:var(--warn)">4</div></div>
+  </div>
+  <div class="sub" style="margin-top:8px">晋级率较前值 20.8%（10/48）下降 2.8pp；66 日累计 909/4294=21.17%。筛选命中率 1/2=50.0%。</div>
+
+  
+
+  <h2>三、扫描筛出标的 vs 实际收盘</h2>
+  <div class="rpt-scroll"><table>
+    <tr><th>代码</th><th>名称</th><th>开盘涨幅</th><th>竞价判定</th><th>收盘涨跌</th><th>是否封板</th><th>结果</th></tr>
+    <tr><td>603668</td><td>天马科技</td><td>+2.55%</td><td>✅ 最佳</td><td class="down">-1.18%</td><td>未封（高5.31＜涨停5.60，未触板）</td><td><span class="tag miss">失败</span></td></tr>
+    <tr><td>603578</td><td>三星新材</td><td>+1.68%</td><td>✅ 最佳</td><td class="up">+10.06%</td><td>封 3 板（价=涨停9.85）</td><td><span class="tag hit">命中</span></td></tr>
+  </table></div>
+  <div class="sub">筛出命中 1/2=50.0%；筛出组收盘均值 +4.44%（三星新材拉升贡献，天马科技冲高回落转绿）。</div>
+
+  <h2>四、候选池晋级完整清单（9 只）</h2>
+  <div class="rpt-scroll"><table>
+    <tr><th>代码</th><th>名称</th><th>评级</th><th>pre</th><th>连板</th><th>首封</th><th>今炸板</th><th>封单额</th><th>判定路径／漏因</th></tr>
+    <tr><td>002045</td><td>国光电器</td><td>S</td><td>6</td><td>4板</td><td>09:30:09</td><td>18</td><td>4055万</td><td><span class="tag kill">误杀</span> 走 &gt;+5% 放弃分支（is_yizi=true 互斥缺陷）</td></tr>
+    <tr><td>002583</td><td>海能达</td><td>S</td><td>6</td><td>3板</td><td>09:25:00</td><td>0</td><td>5.95亿</td><td>一字候选·封死无出口（开=高=低=收11.28）</td></tr>
+    <tr><td>000573</td><td>粤宏远Ａ</td><td>S</td><td>4</td><td>3板</td><td>09:25:00</td><td>0</td><td>1.28亿</td><td>一字候选·封死无出口（开=高=低=收5.58）</td></tr>
+    <tr><td>603578</td><td>三星新材</td><td>A+</td><td>0</td><td>3板</td><td>13:00:00</td><td>3</td><td>1087万</td><td><span class="tag hit">✅ 筛出命中</span></td></tr>
+    <tr><td>002724</td><td>海洋王</td><td>A</td><td>—</td><td>3板</td><td>09:58:24</td><td>1</td><td>6266万</td><td><span class="tag neutral">漏报</span> 未进判定视野</td></tr>
+    <tr><td>002368</td><td>太极股份</td><td>A</td><td>—</td><td>3板</td><td>09:30:18</td><td>0</td><td>1.87亿</td><td><span class="tag neutral">漏报</span> 未进判定视野</td></tr>
+    <tr><td>000796</td><td>凯撒旅业</td><td>A+</td><td>2</td><td>2板</td><td>09:25:00</td><td>0</td><td>1.08亿</td><td>一字候选·封死无出口（开=高=低=收3.72）</td></tr>
+    <tr><td>000888</td><td>峨眉山Ａ</td><td>A</td><td>—</td><td>2板</td><td>09:31:39</td><td>2</td><td>1.63亿</td><td><span class="tag neutral">漏报</span> 未进判定视野</td></tr>
+    <tr><td>603360</td><td>百傲化学</td><td>B+</td><td>—</td><td>2板</td><td>10:16:50</td><td>0</td><td>4887万</td><td><span class="tag neutral">漏报</span> 未进判定视野</td></tr>
+  </table></div>
+  <div class="sub">晋级结构：4板 1（国光电器）／3板 5／2板 3。首封≤09:31 共 5 只。封单 TOP：海能达 5.95亿 ＞ 太极股份 1.87亿 ＞ 峨眉山Ａ 1.63亿 ＞ 粤宏远 1.28亿 ＞ 凯撒 1.08亿。题材分散（量子／机器人／AI硬件／光伏玻璃／算力网／海南自贸等），无强主线聚集。</div>
+
+  <h2>五、分级有效性检验</h2>
+  <div class="flex">
+    <div class="panel">
+      <b>评级分档晋级率</b>
+      <div class="rpt-scroll"><table style="margin-top:8px">
+        <tr><th>评级</th><th>晋级/池</th><th>晋级率</th></tr>
+        <tr><td>S</td><td>3/5</td><td class="up">60.0%</td></tr>
+        <tr><td>A+</td><td>2/5</td><td class="up">40.0%</td></tr>
+        <tr><td>A</td><td>3/24</td><td>12.5%</td></tr>
+        <tr><td>B+</td><td>1/8</td><td>12.5%</td></tr>
+        <tr><td>B</td><td>0/6</td><td class="down">0.0%</td></tr>
+        <tr><td>C</td><td>0/2</td><td class="down">0.0%</td></tr>
+      </table></div>
+    </div>
+    <div class="panel">
+      <b>pre_score 分档晋级率</b>
+      <div class="rpt-scroll"><table style="margin-top:8px">
+        <tr><th>分值</th><th>晋级/池</th><th>晋级率</th></tr>
+        <tr><td>6</td><td>2/3</td><td class="up">66.7%</td></tr>
+        <tr><td>4</td><td>1/2</td><td class="up">50.0%</td></tr>
+        <tr><td>3</td><td>0/2</td><td class="down">0.0%</td></tr>
+        <tr><td>5</td><td>0/1</td><td class="down">0.0%</td></tr>
+        <tr><td>2</td><td>1/1</td><td class="up">100%（1只）</td></tr>
+        <tr><td>0</td><td>1/1</td><td class="up">100%（1只）</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="panel">
+    <ul>
+      <li><b>S &gt; A+ &gt; A=B+ &gt; B=C</b>：<span class="up">A+ 压 A +27.5pp</span>（40.0% vs 12.5%），为样本期较显著水平之一（接近 12-18 的 +36.7pp、12-17 的 +35pp）；S 登顶 60.0%。高评级区分度<b>正向有效</b>，序列大体单调（B+ 与 A 并列属小样本噪声）。</li>
+      <li><b>pre_score 单调性破坏</b>：覆盖仅 20%（10/50）。6分(66.7%)＞4分(50%)正向，但 3分/5分 0%、0分/2分反为 100%（各 1 只、样本极小）→ 中部与低档倒挂，效力有限。</li>
+    </ul>
+  </div>
+
+  <h2>六、开盘价区间规则 · 今日正反检验（open_band 10 只）</h2>
+  <div class="rpt-scroll"><table>
+    <tr><th>代码</th><th>名称</th><th>开盘</th><th>规则判定</th><th>收盘</th><th>规则对错</th></tr>
+    <tr><td>603668</td><td>天马科技</td><td>+2.55%</td><td>✅ 最佳·通过</td><td class="down">-1.18%</td><td><span class="tag miss">错·未封</span></td></tr>
+    <tr><td>603578</td><td>三星新材</td><td>+1.68%</td><td>✅ 最佳·通过</td><td class="up">+10.06%</td><td><span class="tag hit">对·封3板</span></td></tr>
+    <tr><td>000573</td><td>粤宏远Ａ</td><td>+10.06%</td><td>🔒 一字候选</td><td class="up">+10.06%</td><td><span class="tag neutral">封死·无出口</span></td></tr>
+    <tr><td>000796</td><td>凯撒旅业</td><td>+10.06%</td><td>🔒 一字候选</td><td class="up">+10.06%</td><td><span class="tag neutral">封死·无出口</span></td></tr>
+    <tr><td>002583</td><td>海能达</td><td>+10.05%</td><td>🔒 一字候选</td><td class="up">+10.05%</td><td><span class="tag neutral">封死·无出口</span></td></tr>
+    <tr><td>603069</td><td>海汽集团</td><td>+10.02%</td><td>🔒 一字候选</td><td class="up">+3.14%</td><td><span class="tag hit">对·一字炸板回落</span></td></tr>
+    <tr><td>002045</td><td>国光电器</td><td>+6.98%</td><td>❌ 放弃(&gt;+5%)</td><td class="up">+10.03%</td><td><span class="tag kill">误杀·封4板</span></td></tr>
+    <tr><td>000586</td><td>汇源通信</td><td>-1.29%</td><td>❌ 放弃(低开)</td><td class="up">+1.78%</td><td><span class="tag hit">对·未封</span></td></tr>
+    <tr><td>002660</td><td>茂硕电源</td><td>-1.87%</td><td>❌ 放弃(低开)</td><td class="up">+0.13%</td><td><span class="tag hit">对·未封</span></td></tr>
+    <tr><td>000881</td><td>中广核技</td><td>-6.83%</td><td>❌ 放弃(低开)</td><td class="up">+2.62%</td><td><span class="tag hit">对·未封</span></td></tr>
+  </table></div>
+  <div class="panel">
+    <ul>
+      <li><b>方向检验</b>：通过组封板率 1/2=50.0% vs 放弃组（非一字）1/4=25.0% → <span class="up">+25.0pp 正向</span>（低开档 3/3 全对最干净；一字组 3 封死无出口 + 海汽炸板判对）。</li>
+      <li><b>&gt;+5% 放弃档</b>：今日仅国光电器 1 只且封 4 板 → <span style="color:var(--warn);font-weight:600">误杀率 100%（1/1）</span>，单日超过 50% 阈值；但样本仅 1 只，昨日（12-18）为 50.0% 临界未严格超线 → 按历史「连续 2 日&gt;50%」硬口径<b>尚未构成连续触发</b>，列单日观察项。</li>
+      <li><b>is_yizi 互斥缺陷再现</b>：国光电器 is_yizi=true 却走 &gt;+5% 分支被放弃，最终封 4 板，为本日唯一可交易误杀。</li>
+      <li><b>漏报</b>：晋级 9 只中 4 只（海洋王／太极股份／峨眉山Ａ／百傲化学）未进判定视野 → 漏报率 44.4%，判定覆盖 55.6%。</li>
+    </ul>
+  </div>
+
+  <h2>七、核心事实列表（仅数据，不含操作建议）</h2>
+  <div class="panel">
+    <ul>
+      <li>候选池 50 只，收盘晋级涨停 9 只，晋级率 18.0%（前值 20.8%，-2.8pp）。</li>
+      <li>扫描筛出 2 只，命中封板 1 只（三星新材），命中率 50.0%；天马科技冲高回落收 -1.18% 未触板。</li>
+      <li>过滤误杀 4 只全部封板：海能达／粤宏远Ａ／凯撒旅业为一字封死无出口，国光电器为 &gt;+5% 放弃档误杀（封 4 板）。</li>
+      <li>评级区分度正向：S 60.0% ＞ A+ 40.0% ＞ A 12.5% = B+ 12.5% ＞ B/C 0%；A+ 压 A +27.5pp。</li>
+      <li>pre_score 单调性破坏，覆盖仅 20%，高档 6 分 66.7% 正向但中低档倒挂（样本小）。</li>
+      <li>规则方向 +25.0pp 正向；&gt;+5% 误杀 100%（单只样本）；漏报率 44.4%。</li>
+      <li>市场普涨（上证+0.13／深成+1.03／创业板+1.15），涨停 86 只，题材分散无强主线。</li>
+      <li>本次 quote/indices 均为腾讯主源、无 TDX 兜底；涨停池为 TDX 失败后 akshare 东财降级。</li>
+    </ul>
+  </div>
+
+  <h2>八、累积样本库状态</h2>
+  <div class="panel">
+    zt_925_review_history.json 已累积 <b>66 个交易日</b>（本次为第 66 天）。累计晋级 909/4294 = 21.17%。
+    <div class="sub" style="margin-top:6px">重校准阈值观察：① A 级连续 5 日 ≥ A+ — 今日 A 12.5% &lt; A+ 40.0%，<b>未触发</b>（反向 A+ 显著领先）；② &gt;+5% 误杀率 — 今日 100% 单日超线但仅 1 只样本、昨日 50% 临界，按连续 2 日口径<b>未构成硬触发</b>。持续观察项：A+ 优势可持续性、pre_score 单调性破坏、is_yizi 互斥误杀、一字无出口（连续多日）、漏报 44.4%、review source 字段静态、涨停池口径差异 → 供周五重训练参考。</div>
+  </div>
+
+  <div class="sub" style="margin-top:24px;text-align:center">数据来源：东财 push2ex／akshare 东财（涨停池）· 腾讯 qt.gtimg.cn（行情）｜ 报告仅呈客观数据与统计，不含任何操作建议</div>
+
+</div>
+<!--metatail:start--><section class="rpt-meta"><h2>二、数据口径说明（含数据源溯源）</h2>
+  <div class="panel">
+    <ul>
+      <li><b>交易日校验</b>：zt_trade_cal.py 真实日历 → T=20261221，T_PREV=20261218（来源 akshare 日历），无算术推算。</li>
+      <li><b>涨停池来源</b>：东财 push2ex 为主；review.py 内部 TDX 涨停池失败（headless 未注入连接器）自动降级 akshare(eastmoney) → <b>86 只</b>。与 17:00 流水线涨停数若不一致属正常口径差异。</li>
+      <li><b>收盘行情来源</b>：腾讯 qt.gtimg.cn（quote 10/10、indices 3/3 全取到）。</li>
+      <li><b>doctor 自检</b>：primary 四项（indices/quote/kline_day/emotion）全 ok；tdx.ok=false 属 headless 设计行为，非故障。</li>
+      <li><b>本次实际 TDX 兜底</b>：<span class="tag neutral">未触发 nontdx TDX 兜底</span> quote/indices 均 <code>tdx_fallback=false</code>、无 <code>fallback_errors</code>；indices 的 <code>tdx_probed=true</code> 但 <code>client_ok=false</code> 属探测不可用，不是数据故障。</li>
+      <li><b>口径瑕疵</b>：review.json 的 <code>source</code> 字段仍静态写 "tdx_screener"，与实际东财口径不符（历史遗留），报告以实际来源为准。</li>
+    </ul>
+    <div class="small">市场状态：上证 <span class="up">+0.13%</span> ／ 深成 <span class="up">+1.03%</span> ／ 创业板 <span class="up">+1.15%</span>（普涨），当日涨停 86 只。</div>
+  </div></section><!--metatail:end--><!--rp:start--><style>.rp-back{position:fixed;right:16px;bottom:16px;z-index:9998;padding:8px 15px;border-radius:20px;background:rgba(255,255,255,.95);border:1px solid #d8dee4;color:#5b6570;font-size:13px;text-decoration:none;font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.12);transition:all .2s}.rp-back:hover{color:#0a66c2;border-color:#0a66c2;text-decoration:none}</style><a class="rp-back" href="../index.html" title="返回目录页">← 目录</a><!--rp:end--></body>
+</html>
