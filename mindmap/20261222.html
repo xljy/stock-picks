@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html data-wb-theme="light" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>涨停题材思维导图 2026-12-22</title>
+<style>
+:root{
+  --bg:#f4f6f8; --bg2:#eef1f4; --card:#ffffff; --card2:#eef1f4;
+  --line:#d8dee4; --txt:#1f2328; --txt2:#5b6570; --txt3:#5b6570;
+  --up:#cf222e; --down:#1a7f37; --acc:#0a66c2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--txt); overflow:hidden;
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+  font-size:13px;
+}
+.app{display:flex;flex-direction:column;height:100vh}
+
+/* ---------- header ---------- */
+header{
+  display:flex;align-items:center;gap:18px;padding:10px 18px;
+  background:linear-gradient(90deg,#e7f1fc,#f4f6f8);
+  border-bottom:1px solid var(--line);flex-shrink:0;flex-wrap:wrap;
+}
+h1{font-size:16px;font-weight:700;letter-spacing:.5px}
+h1 span{color:var(--acc)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:4px 11px;display:flex;align-items:baseline;gap:6px;
+}
+.stat b{font-size:15px;font-weight:700}
+.stat i{font-style:normal;font-size:11px;color:var(--txt3)}
+.stat.hot b{color:var(--up)}
+.stat.warn b{color:#9a3412}
+
+/* ---------- layout ---------- */
+.body{display:flex;flex:1;min-height:0}
+aside{
+  width:212px;background:var(--bg2);border-right:1px solid var(--line);
+  overflow-y:auto;padding:12px;flex-shrink:0;
+}
+aside.right{border-right:none;border-left:1px solid var(--line);width:300px}
+main{flex:1;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 20%,#e7f1fc 0%,#f4f6f8 60%);cursor:grab}
+main.drag{cursor:grabbing}
+#stage{width:100%;height:100%;display:block}
+
+.sec{font-size:11px;color:var(--txt3);margin:14px 0 7px;letter-spacing:1px;
+  text-transform:uppercase;font-weight:700}
+.sec:first-child{margin-top:0}
+.btn{
+  display:block;width:100%;text-align:left;background:var(--card);color:var(--txt);
+  border:1px solid var(--line);border-radius:7px;padding:7px 10px;margin-bottom:5px;
+  cursor:pointer;font-size:12px;transition:.15s;font-family:inherit;
+}
+.btn:hover{background:var(--card2);border-color:var(--acc)}
+.btn.on{background:#e7f1fc;border-color:var(--acc);color:#0a66c2}
+.chk{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--txt2);
+  padding:5px 2px;cursor:pointer;user-select:none}
+.chk input{accent-color:var(--acc);cursor:pointer}
+.hint{font-size:11px;color:var(--txt3);line-height:1.65;padding:0 2px 7px 26px}
+input[type=text]{
+  width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);
+  border-radius:7px;padding:7px 10px;font-size:12px;font-family:inherit;outline:none;
+}
+input[type=text]:focus{border-color:var(--acc)}
+
+.ti{display:flex;align-items:center;gap:7px;padding:4px 2px;font-size:12px;
+  cursor:pointer;border-radius:5px;user-select:none}
+.ti:hover{background:#e7f1fc}
+.ti .dot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.ti .n{flex:1;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti .c{color:var(--txt3);font-size:11px}
+.ti.off{opacity:.35}
+
+/* ---------- right panel ---------- */
+#detail{padding:12px}
+.empty{color:var(--txt3);font-size:12px;line-height:1.9;padding:8px 0}
+.dt-h{display:flex;align-items:baseline;gap:8px;margin-bottom:3px}
+.dt-h b{font-size:17px}
+.dt-h code{font-size:11px;color:var(--txt3);font-family:Consolas,monospace}
+.dt-sub{font-size:11px;color:var(--txt2);margin-bottom:12px}
+.kv{display:grid;grid-template-columns:66px 1fr;gap:5px 8px;font-size:12px;margin-bottom:12px}
+.kv dt{color:var(--txt3)}
+.kv dd{color:var(--txt)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.tag{background:#e7f1fc;border:1px solid #d8dee4;color:#0a66c2;
+  border-radius:5px;padding:2px 7px;font-size:11px}
+.reason{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);
+  border-radius:6px;padding:9px 11px;font-size:12px;line-height:1.75;color:var(--txt2)}
+.rk{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12px}
+.rk .r{width:16px;color:var(--txt3);font-size:11px;text-align:right}
+.rk .nm{width:78px;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .bar{flex:1;height:7px;background:#e7f1fc;border-radius:4px;overflow:hidden}
+.rk .bar i{display:block;height:100%;background:linear-gradient(90deg,#4f8cff,#ff4d4f);border-radius:4px}
+.rk .v{width:24px;text-align:right;color:var(--txt3);font-size:11px}
+
+.tabs{display:flex;gap:4px;margin-bottom:10px}
+.tab{flex:1;text-align:center;background:var(--card);border:1px solid var(--line);
+  border-radius:7px;padding:6px;font-size:12px;cursor:pointer;color:var(--txt2)}
+.tab.on{background:#e7f1fc;border-color:var(--acc);color:#0a66c2}
+.hide{display:none}
+
+/* ---------- svg ---------- */
+.node{cursor:pointer}
+.node rect{transition:.15s}
+.node:hover rect.nd{stroke:#8ab4ff;stroke-width:2}
+.node.dim{opacity:.25}
+path.lk{fill:none;stroke-width:1.6;transition:.15s}
+path.lk.hi{stroke-width:3}
+text{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+  -webkit-user-select:none;user-select:none}
+.ti-sel{background:#e7f1fc !important}
+#tip{position:absolute;pointer-events:none;background:#e7f1fc;border:1px solid var(--line);
+  border-radius:6px;padding:5px 9px;font-size:11px;color:var(--txt);opacity:0;
+  transition:opacity .12s;white-space:nowrap;z-index:9}
+.zoom{position:absolute;right:14px;bottom:14px;display:flex;gap:6px;z-index:5}
+.zoom button{width:30px;height:30px;border-radius:7px;background:var(--card);
+  border:1px solid var(--line);color:var(--txt);cursor:pointer;font-size:15px}
+.zoom button:hover{border-color:var(--acc)}
+mark{background:#ffd166;color:#111;padding:0 2px;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>涨停题材思维导图 <span>2026-12-22</span></h1>
+    <div class="stats" id="stats"></div>
+  </header>
+  <div class="body">
+    <aside>
+      <div class="sec">视图</div>
+      <button class="btn" id="bFit">自适应视图</button>
+      <button class="btn" id="b100">实际大小 (1:1)</button>
+      <button class="btn" id="bExpand">全部展开</button>
+      <button class="btn" id="bCollapse2">仅展开到题材</button>
+      <button class="btn" id="bCollapse1">仅展开到主题域</button>
+      <div class="sec">显示</div>
+      <label class="chk"><input type="checkbox" id="cCross" checked> 交叉题材(副归属)</label>
+      <div class="hint">虚线框 = 该股在其它题材下的副归属；悬停可见它主属哪个题材</div>
+      <label class="chk"><input type="checkbox" id="cLone"> 隐藏单只题材</label>
+      <label class="chk"><input type="checkbox" id="cLabel" checked> 显示个股副信息</label>
+      <div class="sec">搜索</div>
+      <input type="text" id="q" placeholder="股票名 / 代码 / 题材">
+      <div class="sec">主题域筛选</div>
+      <div id="themes"></div>
+      <div class="sec">导出</div>
+      <button class="btn" id="bSvg">下载 SVG</button>
+      <button class="btn" id="bPng">下载 PNG</button>
+    </aside>
+    <main id="main">
+      <svg id="stage"></svg>
+      <div id="tip"></div>
+      <div class="zoom">
+        <button id="zIn">+</button><button id="zOut">−</button>
+      </div>
+    </main>
+    <aside class="right">
+      <div style="padding:12px 12px 0">
+        <div class="tabs">
+          <div class="tab on" id="tDetail">个股详情</div>
+          <div class="tab" id="tRank">题材强度榜</div>
+        </div>
+      </div>
+      <div id="detail"><div class="empty">点击任一股票节点<br>查看涨停原因与盘口数据</div></div>
+      <div id="rank" class="hide" style="padding:0 12px 12px"></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const DATA = {"meta": {"date": "2026-12-22", "generated_at": "2026-12-22 16:36:47", "zt_count": 32, "zb_count": 28, "max_lb": 4, "theme_count": 12, "topic_count": 25, "x_on": true, "x_total": 21, "x_stock_count": 16, "x_dropped": 58, "source": "eastmoney-push2ex+同花顺补缺 31 只"}, "themes": [{"name": "消费·新零售", "color": "#ec4899", "count": 7, "max_lb": 3, "seal_amt": 302239765.0, "topics": [{"name": "休闲食品", "count": 2, "max_lb": 2, "seal_amt": 72706799.0, "stocks": [{"code": "603777", "name": "来伊份", "price": 14.51, "chg": 10.00758171081543, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "10:03:13", "last_time": "13:33:07", "open_times": 1, "seal_amt": 32782443.0, "seal_ratio": 0.0, "zt_amount_wan": 37224.3792, "turnover": 7.8857645988464355, "float_mv": 4852494648.66, "amount": 372243792.0, "industry": "休闲食品", "reason_tags": ["新鲜生活店", "休闲食品", "IP运营"], "reason_text": "", "domain": "消费·新零售", "topic": "休闲食品", "industry_full": "休闲食品"}, {"code": "603719", "name": "良品铺子", "price": 10.13, "chg": 9.989142417907715, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "10:02:57", "last_time": "10:02:57", "open_times": 0, "seal_amt": 39924356.0, "seal_ratio": 0.0, "zt_amount_wan": 11411.8438, "turnover": 2.912407875061035, "float_mv": 4031571842.0000005, "amount": 114118438.0, "industry": "休闲食品", "reason_tags": ["休闲食品", "一品一链", "业绩扭亏"], "reason_text": "", "domain": "消费·新零售", "topic": "休闲食品", "industry_full": "休闲食品"}], "xs": [], "xc": 0}, {"name": "复合调味品", "count": 2, "max_lb": 1, "seal_amt": 39033918.0, "stocks": [{"code": "603696", "name": "安记食品", "price": 13.76, "chg": 9.992006301879883, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "10:53:49", "last_time": "10:53:49", "open_times": 0, "seal_amt": 35339078.0, "seal_ratio": 0.0, "zt_amount_wan": 47961.112, "turnover": 15.3237943649292, "float_mv": 3236352000.0, "amount": 479611120.0, "industry": "调味发酵", "reason_tags": ["复合调味品", "沙县小吃", "对台贸易"], "reason_text": "", "domain": "消费·新零售", "topic": "复合调味品", "industry_full": "调味发酵品"}, {"code": "603755", "name": "日辰股份", "price": 28.4, "chg": 9.992254257202148, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "13:52:19", "last_time": "14:36:13", "open_times": 4, "seal_amt": 3694840.0, "seal_ratio": 0.0, "zt_amount_wan": 14577.9736, "turnover": 5.349764823913574, "float_mv": 2800628540.4, "amount": 145779736.0, "industry": "调味发酵", "reason_tags": ["大消费", "复合调味品", "烘焙食品"], "reason_text": "", "domain": "消费·新零售", "topic": "复合调味品", "industry_full": "调味发酵品"}], "xs": [], "xc": 0}, {"name": "旅游及景区", "count": 1, "max_lb": 3, "seal_amt": 90975988.0, "stocks": [{"code": "000796", "name": "凯撒旅业", "price": 4.09, "chg": 9.946236610412598, "lb": 3, "lb_stat": "3/3", "board_type": "换手板(涨停)", "first_time": "09:30:12", "last_time": "09:32:03", "open_times": 1, "seal_amt": 90975988.0, "seal_ratio": 0.0, "zt_amount_wan": 48865.448, "turnover": 9.022632598876953, "float_mv": 5442844506.5199995, "amount": 488654480.0, "industry": "旅游及景", "reason_tags": ["海南自贸港", "海洋文旅", "青岛国资", "控股股东增持"], "reason_text": "", "domain": "消费·新零售", "topic": "旅游及景区", "industry_full": "旅游及景区"}], "xs": [], "xc": 0}, {"name": "家居用品", "count": 1, "max_lb": 1, "seal_amt": 53210640.0, "stocks": [{"code": "002918", "name": "蒙娜丽莎", "price": 9.12, "chg": 10.012063026428223, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "10:14:48", "last_time": "10:16:48", "open_times": 1, "seal_amt": 53210640.0, "seal_ratio": 0.0, "zt_amount_wan": 14420.3634, "turnover": 7.488851547241211, "float_mv": 1953579695.9999998, "amount": 144203634.0, "industry": "家居用品", "reason_tags": ["建筑陶瓷", "珠海晶瓷", "海外基地"], "reason_text": "", "domain": "消费·新零售", "topic": "家居用品", "industry_full": "家居用品"}], "xs": [], "xc": 0}, {"name": "家电零部", "count": 1, "max_lb": 1, "seal_amt": 46312420.0, "stocks": [{"code": "603677", "name": "奇精机械", "price": 15.4, "chg": 10.0, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:33:24", "last_time": "09:34:33", "open_times": 1, "seal_amt": 46312420.0, "seal_ratio": 0.0, "zt_amount_wan": 5422.6218, "turnover": 1.8606146574020386, "float_mv": 2966053321.0, "amount": 54226218.0, "industry": "家电零部", "reason_tags": ["机器人零部件", "光模块", "洗衣机离合器"], "reason_text": "", "domain": "消费·新零售", "topic": "家电零部", "industry_full": "家电零部"}], "xs": [], "xc": 0}]}, {"name": "周期·资源", "color": "#eab308", "count": 6, "max_lb": 2, "seal_amt": 288617752.0, "topics": [{"name": "农化制品", "count": 3, "max_lb": 2, "seal_amt": 61580670.0, "stocks": [{"code": "000525", "name": "红太阳", "price": 6.06, "chg": 9.981851577758789, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "11:11:30", "last_time": "11:11:30", "open_times": 0, "seal_amt": 31374613.0, "seal_ratio": 0.0, "zt_amount_wan": 138705.9632, "turnover": 22.25290870666504, "float_mv": 6737265630.299999, "amount": 1387059632.0, "industry": "农化制品", "reason_tags": ["吡啶碱", "百草枯", "合成生物", "“羊”字辈"], "reason_text": "", "domain": "周期·资源", "topic": "农化制品", "industry_full": "农化制品"}, {"code": "603360", "name": "百傲化学", "price": 13.13, "chg": -100.0, "lb": 2, "lb_stat": "10/5", "board_type": "", "first_time": "00:00:00", "last_time": "00:00:00", "open_times": 0, "seal_amt": 0.0, "seal_ratio": 0.0, "zt_amount_wan": 0.0, "turnover": 0.0, "float_mv": 9272716577.02, "amount": 0.0, "industry": "农化制品", "reason_tags": [], "reason_text": "", "domain": "周期·资源", "topic": "农化制品", "industry_full": "农化制品"}, {"code": "603395", "name": "红四方", "price": 20.78, "chg": 10.005293846130371, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "13:00:50", "last_time": "13:00:50", "open_times": 0, "seal_amt": 30206057.0, "seal_ratio": 0.0, "zt_amount_wan": 21362.4447, "turnover": 16.436128616333008, "float_mv": 1350700000.0, "amount": 213624447.0, "industry": "农化制品", "reason_tags": ["复合肥", "新疆项目", "国企改革"], "reason_text": "", "domain": "周期·资源", "topic": "农化制品", "industry_full": "农化制品"}], "xs": [], "xc": 0}, {"name": "橡胶履带", "count": 1, "max_lb": 2, "seal_amt": 90231696.0, "stocks": [{"code": "001325", "name": "元创股份", "price": 39.45, "chg": 10.011154174804688, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "13:06:36", "last_time": "14:33:45", "open_times": 6, "seal_amt": 90231696.0, "seal_ratio": 0.0, "zt_amount_wan": 27282.4448, "turnover": 31.925411224365234, "float_mv": 883680000.0000001, "amount": 272824448.0, "industry": "橡胶", "reason_tags": ["橡胶履带", "农业机械", "工程机械"], "reason_text": "", "domain": "周期·资源", "topic": "橡胶履带", "industry_full": "橡胶"}], "xs": [], "xc": 0}, {"name": "石油树脂", "count": 1, "max_lb": 1, "seal_amt": 90286893.0, "stocks": [{"code": "000985", "name": "大庆华科", "price": 16.47, "chg": 10.020039558410645, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:41:30", "last_time": "09:48:51", "open_times": 1, "seal_amt": 90286893.0, "seal_ratio": 0.0, "zt_amount_wan": 11225.0947, "turnover": 5.396090030670166, "float_mv": 2135162564.9999998, "amount": 112250947.0, "industry": "炼化及贸", "reason_tags": ["石油树脂", "聚丙烯", "央企背景"], "reason_text": "", "domain": "周期·资源", "topic": "石油树脂", "industry_full": "炼化及贸易"}], "xs": [], "xc": 0}, {"name": "稀土永磁", "count": 1, "max_lb": 1, "seal_amt": 46518493.0, "stocks": [{"code": "000795", "name": "英洛华", "price": 9.17, "chg": 9.952038764953613, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "10:17:36", "last_time": "13:02:54", "open_times": 3, "seal_amt": 46518493.0, "seal_ratio": 0.0, "zt_amount_wan": 77429.6592, "turnover": 7.673409461975098, "float_mv": 10236003577.59, "amount": 774296592.0, "industry": "金属新材", "reason_tags": ["稀土永磁", "磁材扩产", "机器人"], "reason_text": "", "domain": "周期·资源", "topic": "稀土永磁", "industry_full": "金属新材料"}], "xs": [], "xc": 0}]}, {"name": "汽车·出行", "color": "#fb7185", "count": 6, "max_lb": 2, "seal_amt": 265550369.0, "topics": [{"name": "汽车零部件", "count": 4, "max_lb": 1, "seal_amt": 179263457.0, "stocks": [{"code": "002406", "name": "远东传动", "price": 7.11, "chg": 10.061920166015625, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "13:30:57", "last_time": "13:30:57", "open_times": 0, "seal_amt": 65199411.0, "seal_ratio": 0.0, "zt_amount_wan": 56478.7056, "turnover": 14.610616683959961, "float_mv": 3997038021.21, "amount": 564787056.0, "industry": "汽车零部", "reason_tags": ["人形机器人", "华为昇腾", "传动轴"], "reason_text": "", "domain": "汽车·出行", "topic": "汽车零部件", "industry_full": "汽车零部件"}, {"code": "603178", "name": "圣龙股份", "price": 16.62, "chg": 9.99338150024414, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:32:26", "last_time": "09:32:26", "open_times": 0, "seal_amt": 61145279.0, "seal_ratio": 0.0, "zt_amount_wan": 14157.1699, "turnover": 3.636201858520508, "float_mv": 3929165462.2200003, "amount": 141571699.0, "industry": "汽车零部", "reason_tags": ["机器人关节驱动", "液冷油泵", "人形机器人"], "reason_text": "", "domain": "汽车·出行", "topic": "汽车零部件", "industry_full": "汽车零部件"}, {"code": "002101", "name": "广东鸿图", "price": 8.01, "chg": 10.027472496032715, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:41:18", "last_time": "09:41:18", "open_times": 0, "seal_amt": 41047805.0, "seal_ratio": 0.0, "zt_amount_wan": 5941.2461, "turnover": 1.1375805139541626, "float_mv": 5304319713.99, "amount": 59412461.0, "industry": "汽车零部", "reason_tags": ["机器人关节模组壳体", "低空经济", "国企改革"], "reason_text": "", "domain": "汽车·出行", "topic": "汽车零部件", "industry_full": "汽车零部件"}, {"code": "002662", "name": "峰璟股份", "price": 2.77, "chg": 9.920635223388672, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:42:27", "last_time": "09:54:15", "open_times": 1, "seal_amt": 11870962.0, "seal_ratio": 0.0, "zt_amount_wan": 8513.0914, "turnover": 2.078469753265381, "float_mv": 4154947647.0, "amount": 85130914.0, "industry": "汽车零部", "reason_tags": ["钛酸锂电池", "汽车零部件"], "reason_text": "", "domain": "汽车·出行", "topic": "汽车零部件", "industry_full": "汽车零部件"}], "xs": [], "xc": 0}, {"name": "汽车电子", "count": 1, "max_lb": 2, "seal_amt": 64565261.0, "stocks": [{"code": "603293", "name": "埃泰克", "price": 33.96, "chg": 10.00971794128418, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "14:34:16", "last_time": "14:35:10", "open_times": 1, "seal_amt": 64565261.0, "seal_ratio": 0.0, "zt_amount_wan": 30342.1232, "turnover": 26.42690658569336, "float_mv": 1216383762.72, "amount": 303421232.0, "industry": "汽车零部", "reason_tags": ["汽车电子", "车身域控制器", "智能驾驶"], "reason_text": "", "domain": "汽车·出行", "topic": "汽车电子", "industry_full": "汽车零部件"}], "xs": [], "xc": 0}, {"name": "新能源车型配套", "count": 1, "max_lb": 1, "seal_amt": 21721651.0, "stocks": [{"code": "603352", "name": "至信股份", "price": 22.87, "chg": 10.004810333251953, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:53:07", "last_time": "09:53:07", "open_times": 0, "seal_amt": 21721651.0, "seal_ratio": 0.0, "zt_amount_wan": 9669.8264, "turnover": 9.44333553314209, "float_mv": 1036773348.58, "amount": 96698264.0, "industry": "汽车零部", "reason_tags": ["新能源车型配套", "汽车冲焊件", "机器人工作站"], "reason_text": "", "domain": "汽车·出行", "topic": "新能源车型配套", "industry_full": "汽车零部件"}], "xs": [], "xc": 0}]}, {"name": "地产·建筑", "color": "#94a3b8", "count": 3, "max_lb": 4, "seal_amt": 561476634.0, "topics": [{"name": "房地产开", "count": 1, "max_lb": 4, "seal_amt": 205126599.0, "stocks": [{"code": "000573", "name": "粤宏远Ａ", "price": 6.14, "chg": 10.035842895507812, "lb": 4, "lb_stat": "4/4", "board_type": "一字板(涨停)", "first_time": "09:25:00", "last_time": "09:25:00", "open_times": 0, "seal_amt": 205126599.0, "seal_ratio": 0.0, "zt_amount_wan": 3726.245, "turnover": 0.9594038128852844, "float_mv": 3883917288.66, "amount": 37262450.0, "industry": "房地产开", "reason_tags": ["人形机器人", "精密传动", "股权收购完成"], "reason_text": "", "domain": "地产·建筑", "topic": "房地产开", "industry_full": "房地产开"}], "xs": [], "xc": 0}, {"name": "房地产服", "count": 1, "max_lb": 2, "seal_amt": 284123005.0, "stocks": [{"code": "000736", "name": "中交发展", "price": 4.38, "chg": 10.050251007080078, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "09:30:00", "last_time": "09:30:00", "open_times": 0, "seal_amt": 284123005.0, "seal_ratio": 0.0, "zt_amount_wan": 15111.7952, "turnover": 4.6203999519348145, "float_mv": 3272290996.38, "amount": 151117952.0, "industry": "房地产服", "reason_tags": ["轻资产运营", "物业服务", "数据中心", "中交集团协同"], "reason_text": "", "domain": "地产·建筑", "topic": "房地产服", "industry_full": "房地产服"}], "xs": [], "xc": 0}, {"name": "建筑装饰", "count": 1, "max_lb": 2, "seal_amt": 72227030.0, "stocks": [{"code": "002482", "name": "广田集团", "price": 1.07, "chg": 10.30927848815918, "lb": 2, "lb_stat": "2/2", "board_type": "一字板(涨停)", "first_time": "09:25:00", "last_time": "09:25:00", "open_times": 0, "seal_amt": 72227030.0, "seal_ratio": 0.0, "zt_amount_wan": 7231.3598, "turnover": 1.8054531812667847, "float_mv": 4005287987.07, "amount": 72313598.0, "industry": "装修装饰", "reason_tags": ["深投控拟增持", "控股股东增持", "回购", "建筑装饰"], "reason_text": "", "domain": "地产·建筑", "topic": "建筑装饰", "industry_full": "装修装饰"}], "xs": ["002918"], "xc": 1}]}, {"name": "机器人·高端制造", "color": "#f97316", "count": 2, "max_lb": 2, "seal_amt": 56849844.0, "topics": [{"name": "军工通信", "count": 1, "max_lb": 2, "seal_amt": 28597822.0, "stocks": [{"code": "603712", "name": "七一二", "price": 13.82, "chg": 10.03184700012207, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "09:37:27", "last_time": "13:02:12", "open_times": 2, "seal_amt": 28597822.0, "seal_ratio": 0.0, "zt_amount_wan": 103444.7136, "turnover": 9.881789207458496, "float_mv": 10669040000.0, "amount": 1034447136.0, "industry": "军工电子", "reason_tags": ["军工通信", "卫星互联网", "商业航天"], "reason_text": "", "domain": "机器人·高端制造", "topic": "军工通信", "industry_full": "军工电子"}], "xs": [], "xc": 0}, {"name": "人形机器人", "count": 1, "max_lb": 1, "seal_amt": 28252022.0, "stocks": [{"code": "301268", "name": "铭利达", "price": 11.04, "chg": 20.0, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:33:21", "last_time": "09:33:21", "open_times": 0, "seal_amt": 28252022.0, "seal_ratio": 0.0, "zt_amount_wan": 11097.6395, "turnover": 2.857326030731201, "float_mv": 4002391301.7599998, "amount": 110976395.0, "industry": "通用设备", "reason_tags": ["人形机器人", "液冷", "精密结构件"], "reason_text": "", "domain": "机器人·高端制造", "topic": "人形机器人", "industry_full": "通用设备"}], "xs": ["000573", "603080", "002406", "603178"], "xc": 4}, {"name": "机器人", "count": 0, "max_lb": 2, "seal_amt": 223482348.0, "stocks": [], "xs": ["605118", "603178", "000795", "603677", "002101", "603352"], "cross_only": true, "xc": 6}]}, {"name": "AI算力·光通信", "color": "#4f8cff", "count": 2, "max_lb": 2, "seal_amt": 53326282.0, "topics": [{"name": "计算机设", "count": 1, "max_lb": 2, "seal_amt": 6736700.0, "stocks": [{"code": "605118", "name": "力鼎光电", "price": 29.29, "chg": 9.98873519897461, "lb": 2, "lb_stat": "2/2", "board_type": "Ｔ字板(涨停)", "first_time": "09:25:02", "last_time": "15:00:00", "open_times": 7, "seal_amt": 6736700.0, "seal_ratio": 0.0, "zt_amount_wan": 71161.5008, "turnover": 6.015704154968262, "float_mv": 11975758365.0, "amount": 711615008.0, "industry": "计算机设", "reason_tags": ["机器人视觉", "无人机光学", "AR", "VR镜头", "股份回购"], "reason_text": "", "domain": "AI算力·光通信", "topic": "计算机设", "industry_full": "计算机设"}], "xs": [], "xc": 0}, {"name": "算力服务", "count": 1, "max_lb": 1, "seal_amt": 46589582.0, "stocks": [{"code": "002642", "name": "荣联科技", "price": 12.93, "chg": 10.042552947998047, "lb": 1, "lb_stat": "3/2", "board_type": "换手板(涨停)", "first_time": "13:17:15", "last_time": "13:42:48", "open_times": 3, "seal_amt": 46589582.0, "seal_ratio": 0.0, "zt_amount_wan": 365211.8128, "turnover": 45.13349914550781, "float_mv": 8554233447.09, "amount": 3652118128.0, "industry": "IT服务Ⅱ", "reason_tags": ["华为昇腾", "存储设备集采", "算力服务", "网络安全"], "reason_text": "", "domain": "AI算力·光通信", "topic": "算力服务", "industry_full": "IT服务Ⅱ"}], "xs": [], "xc": 0}, {"name": "液冷", "count": 0, "max_lb": 1, "seal_amt": 89397301.0, "stocks": [], "xs": ["603178", "301268"], "cross_only": true, "xc": 2}]}, {"name": "环保·公用", "color": "#2dd4bf", "count": 1, "max_lb": 2, "seal_amt": 34158318.0, "topics": [{"name": "燃气Ⅱ", "count": 1, "max_lb": 2, "seal_amt": 34158318.0, "stocks": [{"code": "603080", "name": "新疆火炬", "price": 36.42, "chg": 9.996979713439941, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "11:18:48", "last_time": "13:18:30", "open_times": 8, "seal_amt": 34158318.0, "seal_ratio": 0.0, "zt_amount_wan": 88561.4608, "turnover": 17.65807342529297, "float_mv": 5153430000.0, "amount": 885614608.0, "industry": "燃气Ⅱ", "reason_tags": ["人形机器人", "滚珠丝杠", "燃气主业聚焦"], "reason_text": "", "domain": "环保·公用", "topic": "燃气Ⅱ", "industry_full": "燃气Ⅱ"}], "xs": [], "xc": 0}]}, {"name": "医药·医疗", "color": "#14b8a6", "count": 1, "max_lb": 1, "seal_amt": 44478767.0, "topics": [{"name": "中药创新药", "count": 1, "max_lb": 1, "seal_amt": 44478767.0, "stocks": [{"code": "000908", "name": "石药景峰", "price": 4.94, "chg": 10.022271156311035, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:31:27", "last_time": "09:31:27", "open_times": 0, "seal_amt": 44478767.0, "seal_ratio": 0.0, "zt_amount_wan": 6557.6768, "turnover": 1.5305289030075073, "float_mv": 4346085293.940001, "amount": 65576768.0, "industry": "化学制药", "reason_tags": ["股份回购", "中药创新药", "石药入主"], "reason_text": "", "domain": "医药·医疗", "topic": "中药创新药", "industry_full": "化学制药"}], "xs": [], "xc": 0}]}, {"name": "电力设备·新能源", "color": "#22c55e", "count": 1, "max_lb": 1, "seal_amt": 24044130.0, "topics": [{"name": "锂电池粘结剂", "count": 1, "max_lb": 1, "seal_amt": 24044130.0, "stocks": [{"code": "603196", "name": "璞源材料", "price": 16.39, "chg": 10.0, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "14:14:22", "last_time": "14:14:22", "open_times": 0, "seal_amt": 24044130.0, "seal_ratio": 0.0, "zt_amount_wan": 17551.7617, "turnover": 4.749311923980713, "float_mv": 3884237941.98, "amount": 175517617.0, "industry": "电池", "reason_tags": ["锂电池粘结剂", "PAA粘结剂", "产能扩张", "服装"], "reason_text": "", "domain": "电力设备·新能源", "topic": "锂电池粘结剂", "industry_full": "电池"}], "xs": ["002662"], "xc": 1}]}, {"name": "其他题材", "color": "#64748b", "count": 1, "max_lb": 1, "seal_amt": 21155225.0, "topics": [{"name": "青岛国资", "count": 1, "max_lb": 1, "seal_amt": 21155225.0, "stocks": [{"code": "002366", "name": "融发核电", "price": 5.47, "chg": 10.060362815856934, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "10:27:03", "last_time": "13:20:18", "open_times": 1, "seal_amt": 21155225.0, "seal_ratio": 0.0, "zt_amount_wan": 57305.4592, "turnover": 5.759307384490967, "float_mv": 10121785913.0, "amount": 573054592.0, "industry": "其他电源", "reason_tags": ["核电主管道", "核电装备", "青岛国资"], "reason_text": "", "domain": "其他题材", "topic": "青岛国资", "industry_full": "其他电源"}], "xs": ["000796"], "xc": 1}, {"name": "控股股东增持", "count": 0, "max_lb": 3, "seal_amt": 163203018.0, "stocks": [], "xs": ["000796", "002482"], "cross_only": true, "xc": 2}, {"name": "股份回购", "count": 0, "max_lb": 2, "seal_amt": 51215467.0, "stocks": [], "xs": ["605118", "000908"], "cross_only": true, "xc": 2}, {"name": "华为昇腾", "count": 0, "max_lb": 1, "seal_amt": 111788993.0, "stocks": [], "xs": ["002406", "002642"], "cross_only": true, "xc": 2}]}, {"name": "交运·物流", "color": "#38bdf8", "count": 1, "max_lb": 1, "seal_amt": 4465580.0, "topics": [{"name": "铁路公路", "count": 1, "max_lb": 1, "seal_amt": 4465580.0, "stocks": [{"code": "603069", "name": "海汽集团", "price": 13.37, "chg": 10.041152000427246, "lb": 1, "lb_stat": "3/2", "board_type": "换手板(涨停)", "first_time": "10:39:18", "last_time": "13:59:42", "open_times": 3, "seal_amt": 4465580.0, "seal_ratio": 0.0, "zt_amount_wan": 41961.9104, "turnover": 10.507719993591309, "float_mv": 4224919999.9999995, "amount": 419619104.0, "industry": "铁路公路", "reason_tags": ["海南自贸区", "免税重组", "道路客运"], "reason_text": "", "domain": "交运·物流", "topic": "铁路公路", "industry_full": "铁路公路"}], "xs": [], "xc": 0}]}, {"name": "半导体·芯片", "color": "#a855f7", "count": 1, "max_lb": 1, "seal_amt": 4405236.0, "topics": [{"name": "半导体硅片", "count": 1, "max_lb": 1, "seal_amt": 4405236.0, "stocks": [{"code": "003026", "name": "中晶科技", "price": 29.02, "chg": 10.00758171081543, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:36:48", "last_time": "14:53:42", "open_times": 4, "seal_amt": 4405236.0, "seal_ratio": 0.0, "zt_amount_wan": 100432.3168, "turnover": 24.364381790161133, "float_mv": 4183548737.6, "amount": 1004323168.0, "industry": "半导体", "reason_tags": ["半导体硅片", "8英寸硅片", "三季报增长"], "reason_text": "", "domain": "半导体·芯片", "topic": "半导体硅片", "industry_full": "半导体"}], "xs": [], "xc": 0}]}], "ladder": {"4": [{"code": "000573", "name": "粤宏远Ａ", "price": 6.14, "chg": 10.035842895507812, "lb": 4, "lb_stat": "4/4", "board_type": "一字板(涨停)", "first_time": "09:25:00", "last_time": "09:25:00", "open_times": 0, "seal_amt": 205126599.0, "seal_ratio": 0.0, "zt_amount_wan": 3726.245, "turnover": 0.9594038128852844, "float_mv": 3883917288.66, "amount": 37262450.0, "industry": "房地产开", "reason_tags": ["人形机器人", "精密传动", "股权收购完成"], "reason_text": "", "domain": "地产·建筑", "topic": "房地产开", "industry_full": "房地产开"}], "3": [{"code": "000796", "name": "凯撒旅业", "price": 4.09, "chg": 9.946236610412598, "lb": 3, "lb_stat": "3/3", "board_type": "换手板(涨停)", "first_time": "09:30:12", "last_time": "09:32:03", "open_times": 1, "seal_amt": 90975988.0, "seal_ratio": 0.0, "zt_amount_wan": 48865.448, "turnover": 9.022632598876953, "float_mv": 5442844506.5199995, "amount": 488654480.0, "industry": "旅游及景", "reason_tags": ["海南自贸港", "海洋文旅", "青岛国资", "控股股东增持"], "reason_text": "", "domain": "消费·新零售", "topic": "旅游及景区", "industry_full": "旅游及景区"}], "2": [{"code": "000736", "name": "中交发展", "price": 4.38, "chg": 10.050251007080078, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "09:30:00", "last_time": "09:30:00", "open_times": 0, "seal_amt": 284123005.0, "seal_ratio": 0.0, "zt_amount_wan": 15111.7952, "turnover": 4.6203999519348145, "float_mv": 3272290996.38, "amount": 151117952.0, "industry": "房地产服", "reason_tags": ["轻资产运营", "物业服务", "数据中心", "中交集团协同"], "reason_text": "", "domain": "地产·建筑", "topic": "房地产服", "industry_full": "房地产服"}, {"code": "001325", "name": "元创股份", "price": 39.45, "chg": 10.011154174804688, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "13:06:36", "last_time": "14:33:45", "open_times": 6, "seal_amt": 90231696.0, "seal_ratio": 0.0, "zt_amount_wan": 27282.4448, "turnover": 31.925411224365234, "float_mv": 883680000.0000001, "amount": 272824448.0, "industry": "橡胶", "reason_tags": ["橡胶履带", "农业机械", "工程机械"], "reason_text": "", "domain": "周期·资源", "topic": "橡胶履带", "industry_full": "橡胶"}, {"code": "002482", "name": "广田集团", "price": 1.07, "chg": 10.30927848815918, "lb": 2, "lb_stat": "2/2", "board_type": "一字板(涨停)", "first_time": "09:25:00", "last_time": "09:25:00", "open_times": 0, "seal_amt": 72227030.0, "seal_ratio": 0.0, "zt_amount_wan": 7231.3598, "turnover": 1.8054531812667847, "float_mv": 4005287987.07, "amount": 72313598.0, "industry": "装修装饰", "reason_tags": ["深投控拟增持", "控股股东增持", "回购", "建筑装饰"], "reason_text": "", "domain": "地产·建筑", "topic": "建筑装饰", "industry_full": "装修装饰"}, {"code": "603293", "name": "埃泰克", "price": 33.96, "chg": 10.00971794128418, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "14:34:16", "last_time": "14:35:10", "open_times": 1, "seal_amt": 64565261.0, "seal_ratio": 0.0, "zt_amount_wan": 30342.1232, "turnover": 26.42690658569336, "float_mv": 1216383762.72, "amount": 303421232.0, "industry": "汽车零部", "reason_tags": ["汽车电子", "车身域控制器", "智能驾驶"], "reason_text": "", "domain": "汽车·出行", "topic": "汽车电子", "industry_full": "汽车零部件"}, {"code": "603080", "name": "新疆火炬", "price": 36.42, "chg": 9.996979713439941, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "11:18:48", "last_time": "13:18:30", "open_times": 8, "seal_amt": 34158318.0, "seal_ratio": 0.0, "zt_amount_wan": 88561.4608, "turnover": 17.65807342529297, "float_mv": 5153430000.0, "amount": 885614608.0, "industry": "燃气Ⅱ", "reason_tags": ["人形机器人", "滚珠丝杠", "燃气主业聚焦"], "reason_text": "", "domain": "环保·公用", "topic": "燃气Ⅱ", "industry_full": "燃气Ⅱ"}, {"code": "603777", "name": "来伊份", "price": 14.51, "chg": 10.00758171081543, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "10:03:13", "last_time": "13:33:07", "open_times": 1, "seal_amt": 32782443.0, "seal_ratio": 0.0, "zt_amount_wan": 37224.3792, "turnover": 7.8857645988464355, "float_mv": 4852494648.66, "amount": 372243792.0, "industry": "休闲食品", "reason_tags": ["新鲜生活店", "休闲食品", "IP运营"], "reason_text": "", "domain": "消费·新零售", "topic": "休闲食品", "industry_full": "休闲食品"}, {"code": "000525", "name": "红太阳", "price": 6.06, "chg": 9.981851577758789, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "11:11:30", "last_time": "11:11:30", "open_times": 0, "seal_amt": 31374613.0, "seal_ratio": 0.0, "zt_amount_wan": 138705.9632, "turnover": 22.25290870666504, "float_mv": 6737265630.299999, "amount": 1387059632.0, "industry": "农化制品", "reason_tags": ["吡啶碱", "百草枯", "合成生物", "“羊”字辈"], "reason_text": "", "domain": "周期·资源", "topic": "农化制品", "industry_full": "农化制品"}, {"code": "603712", "name": "七一二", "price": 13.82, "chg": 10.03184700012207, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "09:37:27", "last_time": "13:02:12", "open_times": 2, "seal_amt": 28597822.0, "seal_ratio": 0.0, "zt_amount_wan": 103444.7136, "turnover": 9.881789207458496, "float_mv": 10669040000.0, "amount": 1034447136.0, "industry": "军工电子", "reason_tags": ["军工通信", "卫星互联网", "商业航天"], "reason_text": "", "domain": "机器人·高端制造", "topic": "军工通信", "industry_full": "军工电子"}, {"code": "605118", "name": "力鼎光电", "price": 29.29, "chg": 9.98873519897461, "lb": 2, "lb_stat": "2/2", "board_type": "Ｔ字板(涨停)", "first_time": "09:25:02", "last_time": "15:00:00", "open_times": 7, "seal_amt": 6736700.0, "seal_ratio": 0.0, "zt_amount_wan": 71161.5008, "turnover": 6.015704154968262, "float_mv": 11975758365.0, "amount": 711615008.0, "industry": "计算机设", "reason_tags": ["机器人视觉", "无人机光学", "AR", "VR镜头", "股份回购"], "reason_text": "", "domain": "AI算力·光通信", "topic": "计算机设", "industry_full": "计算机设"}, {"code": "603360", "name": "百傲化学", "price": 13.13, "chg": -100.0, "lb": 2, "lb_stat": "10/5", "board_type": "", "first_time": "00:00:00", "last_time": "00:00:00", "open_times": 0, "seal_amt": 0.0, "seal_ratio": 0.0, "zt_amount_wan": 0.0, "turnover": 0.0, "float_mv": 9272716577.02, "amount": 0.0, "industry": "农化制品", "reason_tags": [], "reason_text": "", "domain": "周期·资源", "topic": "农化制品", "industry_full": "农化制品"}], "1": [{"code": "000985", "name": "大庆华科", "price": 16.47, "chg": 10.020039558410645, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:41:30", "last_time": "09:48:51", "open_times": 1, "seal_amt": 90286893.0, "seal_ratio": 0.0, "zt_amount_wan": 11225.0947, "turnover": 5.396090030670166, "float_mv": 2135162564.9999998, "amount": 112250947.0, "industry": "炼化及贸", "reason_tags": ["石油树脂", "聚丙烯", "央企背景"], "reason_text": "", "domain": "周期·资源", "topic": "石油树脂", "industry_full": "炼化及贸易"}, {"code": "002406", "name": "远东传动", "price": 7.11, "chg": 10.061920166015625, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "13:30:57", "last_time": "13:30:57", "open_times": 0, "seal_amt": 65199411.0, "seal_ratio": 0.0, "zt_amount_wan": 56478.7056, "turnover": 14.610616683959961, "float_mv": 3997038021.21, "amount": 564787056.0, "industry": "汽车零部", "reason_tags": ["人形机器人", "华为昇腾", "传动轴"], "reason_text": "", "domain": "汽车·出行", "topic": "汽车零部件", "industry_full": "汽车零部件"}, {"code": "603178", "name": "圣龙股份", "price": 16.62, "chg": 9.99338150024414, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:32:26", "last_time": "09:32:26", "open_times": 0, "seal_amt": 61145279.0, "seal_ratio": 0.0, "zt_amount_wan": 14157.1699, "turnover": 3.636201858520508, "float_mv": 3929165462.2200003, "amount": 141571699.0, "industry": "汽车零部", "reason_tags": ["机器人关节驱动", "液冷油泵", "人形机器人"], "reason_text": "", "domain": "汽车·出行", "topic": "汽车零部件", "industry_full": "汽车零部件"}, {"code": "002918", "name": "蒙娜丽莎", "price": 9.12, "chg": 10.012063026428223, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "10:14:48", "last_time": "10:16:48", "open_times": 1, "seal_amt": 53210640.0, "seal_ratio": 0.0, "zt_amount_wan": 14420.3634, "turnover": 7.488851547241211, "float_mv": 1953579695.9999998, "amount": 144203634.0, "industry": "家居用品", "reason_tags": ["建筑陶瓷", "珠海晶瓷", "海外基地"], "reason_text": "", "domain": "消费·新零售", "topic": "家居用品", "industry_full": "家居用品"}, {"code": "002642", "name": "荣联科技", "price": 12.93, "chg": 10.042552947998047, "lb": 1, "lb_stat": "3/2", "board_type": "换手板(涨停)", "first_time": "13:17:15", "last_time": "13:42:48", "open_times": 3, "seal_amt": 46589582.0, "seal_ratio": 0.0, "zt_amount_wan": 365211.8128, "turnover": 45.13349914550781, "float_mv": 8554233447.09, "amount": 3652118128.0, "industry": "IT服务Ⅱ", "reason_tags": ["华为昇腾", "存储设备集采", "算力服务", "网络安全"], "reason_text": "", "domain": "AI算力·光通信", "topic": "算力服务", "industry_full": "IT服务Ⅱ"}, {"code": "000795", "name": "英洛华", "price": 9.17, "chg": 9.952038764953613, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "10:17:36", "last_time": "13:02:54", "open_times": 3, "seal_amt": 46518493.0, "seal_ratio": 0.0, "zt_amount_wan": 77429.6592, "turnover": 7.673409461975098, "float_mv": 10236003577.59, "amount": 774296592.0, "industry": "金属新材", "reason_tags": ["稀土永磁", "磁材扩产", "机器人"], "reason_text": "", "domain": "周期·资源", "topic": "稀土永磁", "industry_full": "金属新材料"}, {"code": "603677", "name": "奇精机械", "price": 15.4, "chg": 10.0, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:33:24", "last_time": "09:34:33", "open_times": 1, "seal_amt": 46312420.0, "seal_ratio": 0.0, "zt_amount_wan": 5422.6218, "turnover": 1.8606146574020386, "float_mv": 2966053321.0, "amount": 54226218.0, "industry": "家电零部", "reason_tags": ["机器人零部件", "光模块", "洗衣机离合器"], "reason_text": "", "domain": "消费·新零售", "topic": "家电零部", "industry_full": "家电零部"}, {"code": "000908", "name": "石药景峰", "price": 4.94, "chg": 10.022271156311035, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:31:27", "last_time": "09:31:27", "open_times": 0, "seal_amt": 44478767.0, "seal_ratio": 0.0, "zt_amount_wan": 6557.6768, "turnover": 1.5305289030075073, "float_mv": 4346085293.940001, "amount": 65576768.0, "industry": "化学制药", "reason_tags": ["股份回购", "中药创新药", "石药入主"], "reason_text": "", "domain": "医药·医疗", "topic": "中药创新药", "industry_full": "化学制药"}, {"code": "002101", "name": "广东鸿图", "price": 8.01, "chg": 10.027472496032715, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:41:18", "last_time": "09:41:18", "open_times": 0, "seal_amt": 41047805.0, "seal_ratio": 0.0, "zt_amount_wan": 5941.2461, "turnover": 1.1375805139541626, "float_mv": 5304319713.99, "amount": 59412461.0, "industry": "汽车零部", "reason_tags": ["机器人关节模组壳体", "低空经济", "国企改革"], "reason_text": "", "domain": "汽车·出行", "topic": "汽车零部件", "industry_full": "汽车零部件"}, {"code": "603719", "name": "良品铺子", "price": 10.13, "chg": 9.989142417907715, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "10:02:57", "last_time": "10:02:57", "open_times": 0, "seal_amt": 39924356.0, "seal_ratio": 0.0, "zt_amount_wan": 11411.8438, "turnover": 2.912407875061035, "float_mv": 4031571842.0000005, "amount": 114118438.0, "industry": "休闲食品", "reason_tags": ["休闲食品", "一品一链", "业绩扭亏"], "reason_text": "", "domain": "消费·新零售", "topic": "休闲食品", "industry_full": "休闲食品"}, {"code": "603696", "name": "安记食品", "price": 13.76, "chg": 9.992006301879883, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "10:53:49", "last_time": "10:53:49", "open_times": 0, "seal_amt": 35339078.0, "seal_ratio": 0.0, "zt_amount_wan": 47961.112, "turnover": 15.3237943649292, "float_mv": 3236352000.0, "amount": 479611120.0, "industry": "调味发酵", "reason_tags": ["复合调味品", "沙县小吃", "对台贸易"], "reason_text": "", "domain": "消费·新零售", "topic": "复合调味品", "industry_full": "调味发酵品"}, {"code": "603395", "name": "红四方", "price": 20.78, "chg": 10.005293846130371, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "13:00:50", "last_time": "13:00:50", "open_times": 0, "seal_amt": 30206057.0, "seal_ratio": 0.0, "zt_amount_wan": 21362.4447, "turnover": 16.436128616333008, "float_mv": 1350700000.0, "amount": 213624447.0, "industry": "农化制品", "reason_tags": ["复合肥", "新疆项目", "国企改革"], "reason_text": "", "domain": "周期·资源", "topic": "农化制品", "industry_full": "农化制品"}, {"code": "301268", "name": "铭利达", "price": 11.04, "chg": 20.0, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:33:21", "last_time": "09:33:21", "open_times": 0, "seal_amt": 28252022.0, "seal_ratio": 0.0, "zt_amount_wan": 11097.6395, "turnover": 2.857326030731201, "float_mv": 4002391301.7599998, "amount": 110976395.0, "industry": "通用设备", "reason_tags": ["人形机器人", "液冷", "精密结构件"], "reason_text": "", "domain": "机器人·高端制造", "topic": "人形机器人", "industry_full": "通用设备"}, {"code": "603196", "name": "璞源材料", "price": 16.39, "chg": 10.0, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "14:14:22", "last_time": "14:14:22", "open_times": 0, "seal_amt": 24044130.0, "seal_ratio": 0.0, "zt_amount_wan": 17551.7617, "turnover": 4.749311923980713, "float_mv": 3884237941.98, "amount": 175517617.0, "industry": "电池", "reason_tags": ["锂电池粘结剂", "PAA粘结剂", "产能扩张", "服装"], "reason_text": "", "domain": "电力设备·新能源", "topic": "锂电池粘结剂", "industry_full": "电池"}, {"code": "603352", "name": "至信股份", "price": 22.87, "chg": 10.004810333251953, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:53:07", "last_time": "09:53:07", "open_times": 0, "seal_amt": 21721651.0, "seal_ratio": 0.0, "zt_amount_wan": 9669.8264, "turnover": 9.44333553314209, "float_mv": 1036773348.58, "amount": 96698264.0, "industry": "汽车零部", "reason_tags": ["新能源车型配套", "汽车冲焊件", "机器人工作站"], "reason_text": "", "domain": "汽车·出行", "topic": "新能源车型配套", "industry_full": "汽车零部件"}, {"code": "002366", "name": "融发核电", "price": 5.47, "chg": 10.060362815856934, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "10:27:03", "last_time": "13:20:18", "open_times": 1, "seal_amt": 21155225.0, "seal_ratio": 0.0, "zt_amount_wan": 57305.4592, "turnover": 5.759307384490967, "float_mv": 10121785913.0, "amount": 573054592.0, "industry": "其他电源", "reason_tags": ["核电主管道", "核电装备", "青岛国资"], "reason_text": "", "domain": "其他题材", "topic": "青岛国资", "industry_full": "其他电源"}, {"code": "002662", "name": "峰璟股份", "price": 2.77, "chg": 9.920635223388672, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:42:27", "last_time": "09:54:15", "open_times": 1, "seal_amt": 11870962.0, "seal_ratio": 0.0, "zt_amount_wan": 8513.0914, "turnover": 2.078469753265381, "float_mv": 4154947647.0, "amount": 85130914.0, "industry": "汽车零部", "reason_tags": ["钛酸锂电池", "汽车零部件"], "reason_text": "", "domain": "汽车·出行", "topic": "汽车零部件", "industry_full": "汽车零部件"}, {"code": "603069", "name": "海汽集团", "price": 13.37, "chg": 10.041152000427246, "lb": 1, "lb_stat": "3/2", "board_type": "换手板(涨停)", "first_time": "10:39:18", "last_time": "13:59:42", "open_times": 3, "seal_amt": 4465580.0, "seal_ratio": 0.0, "zt_amount_wan": 41961.9104, "turnover": 10.507719993591309, "float_mv": 4224919999.9999995, "amount": 419619104.0, "industry": "铁路公路", "reason_tags": ["海南自贸区", "免税重组", "道路客运"], "reason_text": "", "domain": "交运·物流", "topic": "铁路公路", "industry_full": "铁路公路"}, {"code": "003026", "name": "中晶科技", "price": 29.02, "chg": 10.00758171081543, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:36:48", "last_time": "14:53:42", "open_times": 4, "seal_amt": 4405236.0, "seal_ratio": 0.0, "zt_amount_wan": 100432.3168, "turnover": 24.364381790161133, "float_mv": 4183548737.6, "amount": 1004323168.0, "industry": "半导体", "reason_tags": ["半导体硅片", "8英寸硅片", "三季报增长"], "reason_text": "", "domain": "半导体·芯片", "topic": "半导体硅片", "industry_full": "半导体"}, {"code": "603755", "name": "日辰股份", "price": 28.4, "chg": 9.992254257202148, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "13:52:19", "last_time": "14:36:13", "open_times": 4, "seal_amt": 3694840.0, "seal_ratio": 0.0, "zt_amount_wan": 14577.9736, "turnover": 5.349764823913574, "float_mv": 2800628540.4, "amount": 145779736.0, "industry": "调味发酵", "reason_tags": ["大消费", "复合调味品", "烘焙食品"], "reason_text": "", "domain": "消费·新零售", "topic": "复合调味品", "industry_full": "调味发酵品"}]}, "rank": [{"name": "人形机器人", "count": 5, "max_lb": 4, "seal_amt": 393881629.0, "theme": "机器人·高端制造"}, {"name": "控股股东增持", "count": 2, "max_lb": 3, "seal_amt": 163203018.0, "theme": "其他题材"}, {"name": "青岛国资", "count": 2, "max_lb": 3, "seal_amt": 112131213.0, "theme": "其他题材"}, {"name": "休闲食品", "count": 2, "max_lb": 2, "seal_amt": 72706799.0, "theme": "消费·新零售"}, {"name": "股份回购", "count": 2, "max_lb": 2, "seal_amt": 51215467.0, "theme": "其他题材"}, {"name": "华为昇腾", "count": 2, "max_lb": 1, "seal_amt": 111788993.0, "theme": "其他题材"}, {"name": "复合调味品", "count": 2, "max_lb": 1, "seal_amt": 39033918.0, "theme": "消费·新零售"}, {"name": "精密传动", "count": 1, "max_lb": 4, "seal_amt": 205126599.0, "theme": "其他题材"}, {"name": "股权收购完成", "count": 1, "max_lb": 4, "seal_amt": 205126599.0, "theme": "其他题材"}, {"name": "海南自贸港", "count": 1, "max_lb": 3, "seal_amt": 90975988.0, "theme": "其他题材"}, {"name": "海洋文旅", "count": 1, "max_lb": 3, "seal_amt": 90975988.0, "theme": "其他题材"}, {"name": "轻资产运营", "count": 1, "max_lb": 2, "seal_amt": 284123005.0, "theme": "其他题材"}, {"name": "物业服务", "count": 1, "max_lb": 2, "seal_amt": 284123005.0, "theme": "其他题材"}, {"name": "数据中心", "count": 1, "max_lb": 2, "seal_amt": 284123005.0, "theme": "AI算力·光通信"}, {"name": "中交集团协同", "count": 1, "max_lb": 2, "seal_amt": 284123005.0, "theme": "其他题材"}, {"name": "橡胶履带", "count": 1, "max_lb": 2, "seal_amt": 90231696.0, "theme": "周期·资源"}, {"name": "农业机械", "count": 1, "max_lb": 2, "seal_amt": 90231696.0, "theme": "机器人·高端制造"}, {"name": "工程机械", "count": 1, "max_lb": 2, "seal_amt": 90231696.0, "theme": "机器人·高端制造"}, {"name": "深投控拟增持", "count": 1, "max_lb": 2, "seal_amt": 72227030.0, "theme": "其他题材"}, {"name": "建筑装饰", "count": 1, "max_lb": 2, "seal_amt": 72227030.0, "theme": "地产·建筑"}, {"name": "汽车电子", "count": 1, "max_lb": 2, "seal_amt": 64565261.0, "theme": "汽车·出行"}, {"name": "车身域控制器", "count": 1, "max_lb": 2, "seal_amt": 64565261.0, "theme": "其他题材"}, {"name": "智能驾驶", "count": 1, "max_lb": 2, "seal_amt": 64565261.0, "theme": "汽车·出行"}, {"name": "滚珠丝杠", "count": 1, "max_lb": 2, "seal_amt": 34158318.0, "theme": "机器人·高端制造"}, {"name": "燃气主业聚焦", "count": 1, "max_lb": 2, "seal_amt": 34158318.0, "theme": "周期·资源"}, {"name": "新鲜生活店", "count": 1, "max_lb": 2, "seal_amt": 32782443.0, "theme": "其他题材"}, {"name": "IP运营", "count": 1, "max_lb": 2, "seal_amt": 32782443.0, "theme": "其他题材"}, {"name": "吡啶碱", "count": 1, "max_lb": 2, "seal_amt": 31374613.0, "theme": "其他题材"}, {"name": "百草枯", "count": 1, "max_lb": 2, "seal_amt": 31374613.0, "theme": "其他题材"}, {"name": "合成生物", "count": 1, "max_lb": 2, "seal_amt": 31374613.0, "theme": "其他题材"}, {"name": "“羊”字辈", "count": 1, "max_lb": 2, "seal_amt": 31374613.0, "theme": "其他题材"}, {"name": "军工通信", "count": 1, "max_lb": 2, "seal_amt": 28597822.0, "theme": "机器人·高端制造"}, {"name": "卫星互联网", "count": 1, "max_lb": 2, "seal_amt": 28597822.0, "theme": "其他题材"}, {"name": "商业航天", "count": 1, "max_lb": 2, "seal_amt": 28597822.0, "theme": "机器人·高端制造"}, {"name": "机器人视觉", "count": 1, "max_lb": 2, "seal_amt": 6736700.0, "theme": "机器人·高端制造"}, {"name": "无人机光学", "count": 1, "max_lb": 2, "seal_amt": 6736700.0, "theme": "机器人·高端制造"}, {"name": "AR", "count": 1, "max_lb": 2, "seal_amt": 6736700.0, "theme": "其他题材"}, {"name": "VR镜头", "count": 1, "max_lb": 2, "seal_amt": 6736700.0, "theme": "其他题材"}, {"name": "农化制品", "count": 1, "max_lb": 2, "seal_amt": 0.0, "theme": "其他题材"}, {"name": "石油树脂", "count": 1, "max_lb": 1, "seal_amt": 90286893.0, "theme": "周期·资源"}], "cross": [{"code": "000573", "name": "粤宏远Ａ", "tag": "人形机器人", "theme": "机器人·高端制造", "topic": "人形机器人", "main_domain": "地产·建筑", "main_topic": "房地产开", "lb": 4, "seal_amt": 205126599.0}, {"code": "000796", "name": "凯撒旅业", "tag": "青岛国资", "theme": "其他题材", "topic": "青岛国资", "main_domain": "消费·新零售", "main_topic": "旅游及景区", "lb": 3, "seal_amt": 90975988.0}, {"code": "000796", "name": "凯撒旅业", "tag": "控股股东增持", "theme": "其他题材", "topic": "控股股东增持", "main_domain": "消费·新零售", "main_topic": "旅游及景区", "lb": 3, "seal_amt": 90975988.0}, {"code": "002482", "name": "广田集团", "tag": "控股股东增持", "theme": "其他题材", "topic": "控股股东增持", "main_domain": "地产·建筑", "main_topic": "建筑装饰", "lb": 2, "seal_amt": 72227030.0}, {"code": "603080", "name": "新疆火炬", "tag": "人形机器人", "theme": "机器人·高端制造", "topic": "人形机器人", "main_domain": "环保·公用", "main_topic": "燃气Ⅱ", "lb": 2, "seal_amt": 34158318.0}, {"code": "605118", "name": "力鼎光电", "tag": "机器人视觉", "theme": "机器人·高端制造", "topic": "机器人", "main_domain": "AI算力·光通信", "main_topic": "计算机设", "lb": 2, "seal_amt": 6736700.0}, {"code": "605118", "name": "力鼎光电", "tag": "股份回购", "theme": "其他题材", "topic": "股份回购", "main_domain": "AI算力·光通信", "main_topic": "计算机设", "lb": 2, "seal_amt": 6736700.0}, {"code": "002406", "name": "远东传动", "tag": "人形机器人", "theme": "机器人·高端制造", "topic": "人形机器人", "main_domain": "汽车·出行", "main_topic": "汽车零部件", "lb": 1, "seal_amt": 65199411.0}, {"code": "002406", "name": "远东传动", "tag": "华为昇腾", "theme": "其他题材", "topic": "华为昇腾", "main_domain": "汽车·出行", "main_topic": "汽车零部件", "lb": 1, "seal_amt": 65199411.0}, {"code": "603178", "name": "圣龙股份", "tag": "机器人关节驱动", "theme": "机器人·高端制造", "topic": "机器人", "main_domain": "汽车·出行", "main_topic": "汽车零部件", "lb": 1, "seal_amt": 61145279.0}, {"code": "603178", "name": "圣龙股份", "tag": "液冷油泵", "theme": "AI算力·光通信", "topic": "液冷", "main_domain": "汽车·出行", "main_topic": "汽车零部件", "lb": 1, "seal_amt": 61145279.0}, {"code": "603178", "name": "圣龙股份", "tag": "人形机器人", "theme": "机器人·高端制造", "topic": "人形机器人", "main_domain": "汽车·出行", "main_topic": "汽车零部件", "lb": 1, "seal_amt": 61145279.0}, {"code": "002918", "name": "蒙娜丽莎", "tag": "建筑陶瓷", "theme": "地产·建筑", "topic": "建筑装饰", "main_domain": "消费·新零售", "main_topic": "家居用品", "lb": 1, "seal_amt": 53210640.0}, {"code": "002642", "name": "荣联科技", "tag": "华为昇腾", "theme": "其他题材", "topic": "华为昇腾", "main_domain": "AI算力·光通信", "main_topic": "算力服务", "lb": 1, "seal_amt": 46589582.0}, {"code": "000795", "name": "英洛华", "tag": "机器人", "theme": "机器人·高端制造", "topic": "机器人", "main_domain": "周期·资源", "main_topic": "稀土永磁", "lb": 1, "seal_amt": 46518493.0}, {"code": "603677", "name": "奇精机械", "tag": "机器人零部件", "theme": "机器人·高端制造", "topic": "机器人", "main_domain": "消费·新零售", "main_topic": "家电零部", "lb": 1, "seal_amt": 46312420.0}, {"code": "000908", "name": "石药景峰", "tag": "股份回购", "theme": "其他题材", "topic": "股份回购", "main_domain": "医药·医疗", "main_topic": "中药创新药", "lb": 1, "seal_amt": 44478767.0}, {"code": "002101", "name": "广东鸿图", "tag": "机器人关节模组壳体", "theme": "机器人·高端制造", "topic": "机器人", "main_domain": "汽车·出行", "main_topic": "汽车零部件", "lb": 1, "seal_amt": 41047805.0}, {"code": "301268", "name": "铭利达", "tag": "液冷", "theme": "AI算力·光通信", "topic": "液冷", "main_domain": "机器人·高端制造", "main_topic": "人形机器人", "lb": 1, "seal_amt": 28252022.0}, {"code": "603352", "name": "至信股份", "tag": "机器人工作站", "theme": "机器人·高端制造", "topic": "机器人", "main_domain": "汽车·出行", "main_topic": "新能源车型配套", "lb": 1, "seal_amt": 21721651.0}, {"code": "002662", "name": "峰璟股份", "tag": "钛酸锂电池", "theme": "电力设备·新能源", "topic": "锂电池粘结剂", "main_domain": "汽车·出行", "main_topic": "汽车零部件", "lb": 1, "seal_amt": 11870962.0}], "xpool": {"000573": {"code": "000573", "name": "粤宏远Ａ", "price": 6.14, "chg": 10.035842895507812, "lb": 4, "lb_stat": "4/4", "board_type": "一字板(涨停)", "first_time": "09:25:00", "last_time": "09:25:00", "open_times": 0, "seal_amt": 205126599.0, "seal_ratio": 0.0, "zt_amount_wan": 3726.245, "turnover": 0.9594038128852844, "float_mv": 3883917288.66, "amount": 37262450.0, "industry": "房地产开", "reason_tags": ["人形机器人", "精密传动", "股权收购完成"], "reason_text": "", "domain": "地产·建筑", "topic": "房地产开", "industry_full": "房地产开"}, "000796": {"code": "000796", "name": "凯撒旅业", "price": 4.09, "chg": 9.946236610412598, "lb": 3, "lb_stat": "3/3", "board_type": "换手板(涨停)", "first_time": "09:30:12", "last_time": "09:32:03", "open_times": 1, "seal_amt": 90975988.0, "seal_ratio": 0.0, "zt_amount_wan": 48865.448, "turnover": 9.022632598876953, "float_mv": 5442844506.5199995, "amount": 488654480.0, "industry": "旅游及景", "reason_tags": ["海南自贸港", "海洋文旅", "青岛国资", "控股股东增持"], "reason_text": "", "domain": "消费·新零售", "topic": "旅游及景区", "industry_full": "旅游及景区"}, "002482": {"code": "002482", "name": "广田集团", "price": 1.07, "chg": 10.30927848815918, "lb": 2, "lb_stat": "2/2", "board_type": "一字板(涨停)", "first_time": "09:25:00", "last_time": "09:25:00", "open_times": 0, "seal_amt": 72227030.0, "seal_ratio": 0.0, "zt_amount_wan": 7231.3598, "turnover": 1.8054531812667847, "float_mv": 4005287987.07, "amount": 72313598.0, "industry": "装修装饰", "reason_tags": ["深投控拟增持", "控股股东增持", "回购", "建筑装饰"], "reason_text": "", "domain": "地产·建筑", "topic": "建筑装饰", "industry_full": "装修装饰"}, "603080": {"code": "603080", "name": "新疆火炬", "price": 36.42, "chg": 9.996979713439941, "lb": 2, "lb_stat": "2/2", "board_type": "换手板(涨停)", "first_time": "11:18:48", "last_time": "13:18:30", "open_times": 8, "seal_amt": 34158318.0, "seal_ratio": 0.0, "zt_amount_wan": 88561.4608, "turnover": 17.65807342529297, "float_mv": 5153430000.0, "amount": 885614608.0, "industry": "燃气Ⅱ", "reason_tags": ["人形机器人", "滚珠丝杠", "燃气主业聚焦"], "reason_text": "", "domain": "环保·公用", "topic": "燃气Ⅱ", "industry_full": "燃气Ⅱ"}, "605118": {"code": "605118", "name": "力鼎光电", "price": 29.29, "chg": 9.98873519897461, "lb": 2, "lb_stat": "2/2", "board_type": "Ｔ字板(涨停)", "first_time": "09:25:02", "last_time": "15:00:00", "open_times": 7, "seal_amt": 6736700.0, "seal_ratio": 0.0, "zt_amount_wan": 71161.5008, "turnover": 6.015704154968262, "float_mv": 11975758365.0, "amount": 711615008.0, "industry": "计算机设", "reason_tags": ["机器人视觉", "无人机光学", "AR", "VR镜头", "股份回购"], "reason_text": "", "domain": "AI算力·光通信", "topic": "计算机设", "industry_full": "计算机设"}, "002406": {"code": "002406", "name": "远东传动", "price": 7.11, "chg": 10.061920166015625, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "13:30:57", "last_time": "13:30:57", "open_times": 0, "seal_amt": 65199411.0, "seal_ratio": 0.0, "zt_amount_wan": 56478.7056, "turnover": 14.610616683959961, "float_mv": 3997038021.21, "amount": 564787056.0, "industry": "汽车零部", "reason_tags": ["人形机器人", "华为昇腾", "传动轴"], "reason_text": "", "domain": "汽车·出行", "topic": "汽车零部件", "industry_full": "汽车零部件"}, "603178": {"code": "603178", "name": "圣龙股份", "price": 16.62, "chg": 9.99338150024414, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:32:26", "last_time": "09:32:26", "open_times": 0, "seal_amt": 61145279.0, "seal_ratio": 0.0, "zt_amount_wan": 14157.1699, "turnover": 3.636201858520508, "float_mv": 3929165462.2200003, "amount": 141571699.0, "industry": "汽车零部", "reason_tags": ["机器人关节驱动", "液冷油泵", "人形机器人"], "reason_text": "", "domain": "汽车·出行", "topic": "汽车零部件", "industry_full": "汽车零部件"}, "002918": {"code": "002918", "name": "蒙娜丽莎", "price": 9.12, "chg": 10.012063026428223, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "10:14:48", "last_time": "10:16:48", "open_times": 1, "seal_amt": 53210640.0, "seal_ratio": 0.0, "zt_amount_wan": 14420.3634, "turnover": 7.488851547241211, "float_mv": 1953579695.9999998, "amount": 144203634.0, "industry": "家居用品", "reason_tags": ["建筑陶瓷", "珠海晶瓷", "海外基地"], "reason_text": "", "domain": "消费·新零售", "topic": "家居用品", "industry_full": "家居用品"}, "002642": {"code": "002642", "name": "荣联科技", "price": 12.93, "chg": 10.042552947998047, "lb": 1, "lb_stat": "3/2", "board_type": "换手板(涨停)", "first_time": "13:17:15", "last_time": "13:42:48", "open_times": 3, "seal_amt": 46589582.0, "seal_ratio": 0.0, "zt_amount_wan": 365211.8128, "turnover": 45.13349914550781, "float_mv": 8554233447.09, "amount": 3652118128.0, "industry": "IT服务Ⅱ", "reason_tags": ["华为昇腾", "存储设备集采", "算力服务", "网络安全"], "reason_text": "", "domain": "AI算力·光通信", "topic": "算力服务", "industry_full": "IT服务Ⅱ"}, "000795": {"code": "000795", "name": "英洛华", "price": 9.17, "chg": 9.952038764953613, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "10:17:36", "last_time": "13:02:54", "open_times": 3, "seal_amt": 46518493.0, "seal_ratio": 0.0, "zt_amount_wan": 77429.6592, "turnover": 7.673409461975098, "float_mv": 10236003577.59, "amount": 774296592.0, "industry": "金属新材", "reason_tags": ["稀土永磁", "磁材扩产", "机器人"], "reason_text": "", "domain": "周期·资源", "topic": "稀土永磁", "industry_full": "金属新材料"}, "603677": {"code": "603677", "name": "奇精机械", "price": 15.4, "chg": 10.0, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:33:24", "last_time": "09:34:33", "open_times": 1, "seal_amt": 46312420.0, "seal_ratio": 0.0, "zt_amount_wan": 5422.6218, "turnover": 1.8606146574020386, "float_mv": 2966053321.0, "amount": 54226218.0, "industry": "家电零部", "reason_tags": ["机器人零部件", "光模块", "洗衣机离合器"], "reason_text": "", "domain": "消费·新零售", "topic": "家电零部", "industry_full": "家电零部"}, "000908": {"code": "000908", "name": "石药景峰", "price": 4.94, "chg": 10.022271156311035, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:31:27", "last_time": "09:31:27", "open_times": 0, "seal_amt": 44478767.0, "seal_ratio": 0.0, "zt_amount_wan": 6557.6768, "turnover": 1.5305289030075073, "float_mv": 4346085293.940001, "amount": 65576768.0, "industry": "化学制药", "reason_tags": ["股份回购", "中药创新药", "石药入主"], "reason_text": "", "domain": "医药·医疗", "topic": "中药创新药", "industry_full": "化学制药"}, "002101": {"code": "002101", "name": "广东鸿图", "price": 8.01, "chg": 10.027472496032715, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:41:18", "last_time": "09:41:18", "open_times": 0, "seal_amt": 41047805.0, "seal_ratio": 0.0, "zt_amount_wan": 5941.2461, "turnover": 1.1375805139541626, "float_mv": 5304319713.99, "amount": 59412461.0, "industry": "汽车零部", "reason_tags": ["机器人关节模组壳体", "低空经济", "国企改革"], "reason_text": "", "domain": "汽车·出行", "topic": "汽车零部件", "industry_full": "汽车零部件"}, "301268": {"code": "301268", "name": "铭利达", "price": 11.04, "chg": 20.0, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:33:21", "last_time": "09:33:21", "open_times": 0, "seal_amt": 28252022.0, "seal_ratio": 0.0, "zt_amount_wan": 11097.6395, "turnover": 2.857326030731201, "float_mv": 4002391301.7599998, "amount": 110976395.0, "industry": "通用设备", "reason_tags": ["人形机器人", "液冷", "精密结构件"], "reason_text": "", "domain": "机器人·高端制造", "topic": "人形机器人", "industry_full": "通用设备"}, "603352": {"code": "603352", "name": "至信股份", "price": 22.87, "chg": 10.004810333251953, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:53:07", "last_time": "09:53:07", "open_times": 0, "seal_amt": 21721651.0, "seal_ratio": 0.0, "zt_amount_wan": 9669.8264, "turnover": 9.44333553314209, "float_mv": 1036773348.58, "amount": 96698264.0, "industry": "汽车零部", "reason_tags": ["新能源车型配套", "汽车冲焊件", "机器人工作站"], "reason_text": "", "domain": "汽车·出行", "topic": "新能源车型配套", "industry_full": "汽车零部件"}, "002662": {"code": "002662", "name": "峰璟股份", "price": 2.77, "chg": 9.920635223388672, "lb": 1, "lb_stat": "1/1", "board_type": "换手板(涨停)", "first_time": "09:42:27", "last_time": "09:54:15", "open_times": 1, "seal_amt": 11870962.0, "seal_ratio": 0.0, "zt_amount_wan": 8513.0914, "turnover": 2.078469753265381, "float_mv": 4154947647.0, "amount": 85130914.0, "industry": "汽车零部", "reason_tags": ["钛酸锂电池", "汽车零部件"], "reason_text": "", "domain": "汽车·出行", "topic": "汽车零部件", "industry_full": "汽车零部件"}}};
+const LONE = '其他/独立';
+/* 显示开关（须在 buildTree/ROOT 之前声明：syncCross 会用到 SHOW_CROSS） */
+let SHOWLABEL=true, HIDE_LONE=false, SHOW_CROSS=DATA.meta.x_on!==false;
+
+/* ============ 树构建 ============ */
+function buildTree(){
+  const root = {id:'root', type:'root', name:DATA.meta.date,
+    sub:`${DATA.meta.zt_count}家涨停 · 最高${DATA.meta.max_lb}板`,
+    sub2:`炸板${DATA.meta.zb_count??'-'}家 · ${DATA.meta.theme_count}个主题域 · ${DATA.meta.topic_count}个细分题材`,
+    children:[], color:'#0a66c2'};
+  DATA.themes.forEach((th,ti)=>{
+    const tn = {id:'t'+ti, type:'theme', name:th.name, color:th.color,
+      count:th.count, max_lb:th.max_lb, children:[], raw:th, xonly:!!th.cross_only};
+    th.topics.forEach((tp,pi)=>{
+      const pn = {id:`t${ti}_${pi}`, type:'topic', name:tp.name, color:th.color,
+        count:tp.count, max_lb:tp.max_lb, children:[], parent:tn, raw:tp,
+        collapsed:true, xonly:!!tp.cross_only, xc:tp.xc||0};
+      // 主归属
+      const mch=[];
+      tp.stocks.forEach((s,si)=>{
+        mch.push({id:`t${ti}_${pi}_${si}`, type:'stock', name:s.name,
+          color:th.color, raw:s, parent:pn, children:[]});
+      });
+      // 副归属（交叉题材）：虚线框，按开关决定是否挂到图上
+      const xch=(tp.xs||[]).map((code,xi)=>{
+        const s=(DATA.xpool||{})[code]; if(!s) return null;
+        return {id:`x${ti}_${pi}_${xi}`, type:'stock', name:s.name,
+          color:th.color, raw:s, parent:pn, children:[], isCross:true};
+      }).filter(Boolean);
+      pn.mchildren=mch; pn.xchildren=xch; pn.children=mch;
+      tn.children.push(pn);
+    });
+    root.children.push(tn);
+  });
+  return root;
+}
+
+/* 副归属开关：把交叉题材个股挂到 / 摘出题材节点 */
+function syncCross(){
+  (function walk(n){
+    if(n.type==='topic'){
+      n.children = SHOW_CROSS ? n.mchildren.concat(n.xchildren) : n.mchildren.slice();
+      n.count = n.children.length;
+    }
+    (n.children||[]).forEach(walk);
+  })(ROOT);
+}
+
+/* ============ 布局 ============ */
+const NW=[218,206,196,214], NH=[80,50,38,42], COLX=[36,300,556,802], RG=9, TG=20;
+let ROOT=buildTree(), FLAT=[], VW=1100, VH=800;
+syncCross();      // 按 SHOW_CROSS 初始挂载副归属
+
+function layout(){
+  FLAT=[]; let y=0;
+  (function walk(n,d){
+    if(!SHOW_CROSS && n.xonly) return;   // 纯副归属节点：开关关闭时整支隐藏
+    n.depth=d; n.x=COLX[d]; n.w=NW[d]; n.h=NH[d]; FLAT.push(n);
+    if(n.collapsed || !n.children.length){
+      n.y=y+n.h/2; y+=n.h+RG;
+    }else{
+      n.children.forEach(c=>walk(c,d+1));
+      const f=n.children[0], l=n.children[n.children.length-1];
+      n.y=(f.y+l.y)/2;
+      if(d===1) y+=TG;
+      if(d===2) y+=4;
+    }
+  })(ROOT,0);
+  VH=Math.max(y,600); VW=COLX[3]+NW[3]+40;
+}
+
+/* ============ 渲染 ============ */
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('stage');
+let TX=0,TY=0,SC=1;
+
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function lbColor(n){const l=n.raw?n.raw.lb:1;
+  return l>=5?'#a21caf':l>=4?'#dc2626':l>=3?'#ef4444':l>=2?'#f59e0b':'#4b5b70';}
+function fmtYi(v){v=v/1e8; return v>=1?v.toFixed(2)+'亿':(v*10000>=1?Math.round(v*10000)+'万':'0');}
+function fmtTime(t){return t?t.slice(0,5):'--';}
+function esc(s){return String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+function nodeBody(n){
+  const g=el('g',{class:'node','data-id':n.id});
+  const cr=!!n.isCross;                 // 副归属个股（交叉题材）
+  const r=el('rect',{class:'nd',x:n.x,y:n.y-n.h/2,width:n.w,height:n.h,rx:9,
+    fill:cr?'#1f2328':'#ffffff',stroke:n.color,'stroke-width':n.type==='root'?2:1.4,
+    'stroke-opacity':cr?.38:(n.type==='stock'?.45:.9)});
+  if(cr) r.setAttribute('stroke-dasharray','4 3');
+  if(n.type==='theme'||n.type==='topic'||n.type==='root'){
+    r.setAttribute('fill',hexA(n.color,n.type==='topic'?.07:.13));
+  }
+  g.appendChild(r);
+  // 左侧色条
+  if(n.type!=='root'){
+    g.appendChild(el('rect',{x:n.x,y:n.y-n.h/2,width:3.5,height:n.h,rx:2,
+      fill:n.color,'fill-opacity':cr?.32:(n.type==='stock'?.65:1)}));
+  }
+
+  if(n.type==='root'){
+    g.appendChild(txt(n.x+14,n.y-16,n.name,15,'#111418',700));
+    g.appendChild(txt(n.x+14,n.y+5,n.sub,12,'#cf222e',700));
+    g.appendChild(txt(n.x+14,n.y+23,n.sub2,10.5,'#5b6570'));
+  }
+  else if(n.type==='theme'){
+    g.appendChild(txt(n.x+14,n.y-7,n.name,14,'#1f2328',700));
+    g.appendChild(txt(n.x+14,n.y+13,`${n.count}家 · 最高${n.max_lb}板`,11,'#5b6570'));
+    g.appendChild(badgeR(n.x+n.w-10,n.y,`${n.count}`,n.color));
+  }
+  else if(n.type==='topic'){
+    g.appendChild(txt(n.x+13,n.y+1,n.name,12.5,'#1f2328',600));
+    let bx=n.x+n.w-10;
+    if(SHOW_CROSS && n.xc){          // 副归属计数：虚线小徽标
+      const b=badgeR(bx,n.y,`+${n.xc}`,'#8b949e',true);
+      const br=b.querySelector('rect'); if(br) br.setAttribute('stroke-dasharray','3 2');
+      g.appendChild(b);
+      bx -= String(n.xc).length*8+22;
+    }
+    g.appendChild(badgeR(bx,n.y,`${n.count}`,hexA(n.color,.9),true));
+  }
+  else{
+    const s=n.raw;
+    g.appendChild(txt(n.x+12,n.y-6,s.name,13.5,cr?'#5b6570':'#1f2328',700));
+    g.appendChild(badgeR(n.x+n.w-10,n.y-6,`${s.lb}板`,cr?'#8b949e':lbColor(n)));
+    if(cr){
+      g.appendChild(txt(n.x+12,n.y+13,`副归属 · 主属 ${s.topic||'-'}`,10.5,'#9aa4b0'));
+    } else if(SHOWLABEL){
+      const bt=s.board_type?s.board_type.replace('(涨停)',''):'';
+      g.appendChild(txt(n.x+12,n.y+13,
+        `封单${fmtYi(s.seal_amt)} · ${bt||s.lb_stat||''} · ${fmtTime(s.first_time)}`,
+        10.5,'#5b6570'));
+    }
+  }
+  return g;
+}
+function txt(x,y,s,size,fill,weight){
+  const t=el('text',{x,y,'font-size':size,fill});
+  if(weight)t.setAttribute('font-weight',weight);
+  t.textContent=s; return t;
+}
+function badgeR(x,y,s,color,small){
+  const w=String(s).length*(small?8:9)+14, h=small?17:19;
+  const g=el('g',{});
+  g.appendChild(el('rect',{x:x-w,y:y-h/2,width:w,height:h,rx:h/2,fill:color,'fill-opacity':.19,
+    stroke:color,'stroke-opacity':.75,'stroke-width':1}));
+  g.appendChild(txt(x-w/2,y+4,s,small?10.5:11.5,color,700)).setAttribute('text-anchor','middle');
+  return g;
+}
+function hexA(h,a){
+  const n=parseInt(h.slice(1),16);
+  return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;
+}
+
+function render(){
+  svg.innerHTML='';
+  const defs=el('defs',{}); svg.appendChild(defs);
+  const gL=el('g',{id:'links'}), gN=el('g',{id:'nodes'});
+  svg.appendChild(gL); svg.appendChild(gN);
+  FLAT.forEach(n=>{
+    if(!n.parent) return;
+    const x1=n.parent.x+n.parent.w, y1=n.parent.y, x2=n.x, y2=n.y;
+    const dx=Math.max((x2-x1)/2, 26);
+    const p=el('path',{class:'lk',id:'p_'+n.id,
+      d:`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`,
+      stroke:n.color,'stroke-opacity':n.type==='stock'?.32:.55});
+    gL.appendChild(p);
+  });
+  FLAT.forEach(n=>{const g=nodeBody(n); gN.appendChild(g);});
+  applyFilter();
+  fit();
+}
+function transform(){
+  document.getElementById('links').setAttribute('transform',`translate(${TX},${TY}) scale(${SC})`);
+  document.getElementById('nodes').setAttribute('transform',`translate(${TX},${TY}) scale(${SC})`);
+}
+
+/* ============ 交互 ============ */
+const main=document.getElementById('main'), tip=document.getElementById('tip');
+
+function fit(){
+  const W=main.clientWidth||1000, H=main.clientHeight||700;
+  let s = Math.min((W-40)/VW, (H-40)/VH);
+  s = Math.min(Math.max(s, 0.4), 1.4);
+  SC=s; TX=Math.max(20,(W-VW*s)/2); TY=Math.max(12,(H-VH*s)/2);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('width',W); svg.setAttribute('height',H);
+  transform();
+}
+function set100(){
+  const r=main.getBoundingClientRect();
+  const W=r.width||1000, H=r.height||700;
+  SC=1; TX=Math.max(0,(W-VW)/2); TY=Math.max(0,(H-VH)/2);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('width',W); svg.setAttribute('height',H);
+  transform();
+}
+function zoom(f){
+  const r=main.getBoundingClientRect();
+  const cx=r.width/2, cy=r.height/2;
+  TX=cx-(cx-TX)*f; TY=cy-(cy-TY)*f; SC*=f; transform();
+}
+main.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
+let drag=null;
+main.addEventListener('mousedown',e=>{if(e.target.closest('.node'))return;
+  drag={x:e.clientX-TX,y:e.clientY-TY};main.classList.add('drag');});
+window.addEventListener('mousemove',e=>{if(drag){TX=e.clientX-drag.x;TY=e.clientY-drag.y;transform();}});
+window.addEventListener('mouseup',()=>{drag=null;main.classList.remove('drag');});
+
+svg.addEventListener('click',e=>{
+  const g=e.target.closest('.node'); if(!g) return;
+  const n=FLAT.find(x=>x.id===g.dataset.id); if(!n) return;
+  if(n.type==='stock'){ showDetail(n.raw, !!n.isCross); return; }
+  n.collapsed=!n.collapsed; layout(); render(); transform();
+});
+svg.addEventListener('mousemove',e=>{
+  const g=e.target.closest('.node');
+  if(!g){tip.style.opacity=0;
+    document.querySelectorAll('path.lk.hi').forEach(p=>p.classList.remove('hi'));return;}
+  const n=FLAT.find(x=>x.id===g.dataset.id); if(!n){return;}
+  // 高亮祖先链
+  document.querySelectorAll('path.lk.hi').forEach(p=>p.classList.remove('hi'));
+  let c=n; while(c.parent){const p=document.getElementById('p_'+c.id); if(p)p.classList.add('hi'); c=c.parent;}
+  const r=main.getBoundingClientRect();
+  let t='';
+  if(n.type==='stock'){const s=n.raw;
+    t=`${s.name} ${s.code} · ${s.lb}板 · 封单${fmtYi(s.seal_amt)} · 换手${(+s.turnover).toFixed(1)}%`
+      +(n.isCross?`　【副归属 · 主属「${s.topic||'-'}」】`:'');}
+  else if(n.type==='topic') t=`${n.name} · ${n.count}家 · 最高${n.max_lb}板`;
+  else if(n.type==='theme') t=`${n.name} · ${n.count}家 · 最高${n.max_lb}板`;
+  else t=`${DATA.meta.date} 涨停${DATA.meta.zt_count}家`;
+  tip.textContent=t; tip.style.opacity=1;
+  tip.style.left=Math.min(e.clientX-r.left+14, r.width-260)+'px';
+  tip.style.top=(e.clientY-r.top+16)+'px';
+});
+svg.addEventListener('mouseleave',()=>{tip.style.opacity=0;});
+
+/* ---- 右侧详情 ---- */
+function showDetail(s, isCross){
+  document.getElementById('tDetail').click();
+  const d=document.getElementById('detail');
+  const ind=s.industry_full||s.industry||'-';
+  const tags=(s.reason_tags||[]).filter(t=>t);
+  d.innerHTML=`
+    <div class="dt-h"><b>${esc(s.name)}</b><code>${s.code}</code>
+      <span style="background:${lbColor({raw:s})};color:#fff;border-radius:5px;
+        padding:2px 8px;font-size:11px;font-weight:700">${s.lb}板</span></div>
+    <div class="dt-sub">${(+s.price).toFixed(2)} 元　
+      <span style="color:var(--up)">+${(+s.chg).toFixed(2)}%</span>　${esc(ind)}　${esc(s.lb_stat||'')}</div>
+    ${isCross?`<div class="reason" style="border-left-color:#8b949e;margin-bottom:12px">
+      当前为<b>副归属</b>节点：该股主属「${esc(s.domain||'-')} / ${esc(s.topic||'-')}」分支，
+      此处因题材标签重合而交叉出现。</div>`:''}
+    <dl class="kv">
+      <dt>板型</dt><dd>${esc(s.board_type||'-')}</dd>
+      <dt>首封</dt><dd>${fmtTime(s.first_time)}　末封 ${fmtTime(s.last_time)}</dd>
+      <dt>炸板</dt><dd>${s.open_times} 次</dd>
+      <dt>封单</dt><dd>${fmtYi(s.seal_amt)}　封成比 ${(+s.seal_ratio).toFixed(1)}</dd>
+      <dt>成交额</dt><dd>${fmtYi(s.amount)}</dd>
+      <dt>换手率</dt><dd>${(+s.turnover).toFixed(2)}%</dd>
+      <dt>流通市值</dt><dd>${fmtYi(s.float_mv)}</dd>
+      <dt>主属题材</dt><dd>${esc(s.topic||'-')}</dd>
+    </dl>
+    <div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')||'<span class="tag">-</span>'}</div>
+    <div class="reason">${esc(s.reason_text||'暂无涨停原因')}</div>`;
+}
+
+/* ---- 题材强度榜 ---- */
+function showRank(){
+  const r=document.getElementById('rank');
+  const mx=Math.max(...DATA.rank.map(x=>x.count));
+  r.innerHTML=`<div class="sec" style="margin-top:0">细分题材 · 涨停家数</div>`+
+    DATA.rank.map((x,i)=>`
+      <div class="rk">
+        <div class="r">${i+1}</div>
+        <div class="nm" title="${esc(x.name)}">${esc(x.name)}</div>
+        <div class="bar"><i style="width:${x.count/mx*100}%"></i></div>
+        <div class="v">${x.count}</div>
+      </div>`).join('');
+}
+
+/* ---- 主题域筛选 ---- */
+const themeState={};
+function initThemes(){
+  const box=document.getElementById('themes');
+  box.innerHTML=DATA.themes.map((t,i)=>`
+    <div class="ti" data-i="${i}">
+      <div class="dot" style="background:${t.color}"></div>
+      <div class="n">${esc(t.name)}</div><div class="c">${t.count}</div>
+    </div>`).join('');
+  box.querySelectorAll('.ti').forEach(d=>{
+    d.onclick=()=>{const i=d.dataset.i;
+      themeState[i]=!themeState[i]; d.classList.toggle('off',!!themeState[i]);
+      applyFilter();};
+  });
+}
+function applyFilter(){
+  FLAT.forEach(n=>{
+    const g=document.querySelector(`.node[data-id="${n.id}"]`);
+    const p=document.getElementById('p_'+n.id);
+    let dim=false;
+    if(n.type==='theme'&&themeState[n.raw?DATA.themes.indexOf(n.raw):-1]) dim=true;
+    else if(n.parentType) {}
+    if(n.type==='topic'&&themeState[n.parent?DATA.themes.indexOf(n.parent.raw):-1]) dim=true;
+    if(n.type==='stock'&&themeState[n.parent&&n.parent.parent?DATA.themes.indexOf(n.parent.parent.raw):-1]) dim=true;
+    if(HIDE_LONE&&n.type==='topic'&&n.count===1) dim=true;
+    if(g)g.classList.toggle('dim',dim);
+    if(p)p.style.opacity=dim?.06:'';
+  });
+  if(Q){highlight(Q);}
+}
+
+/* ---- 搜索 ---- */
+let Q='';
+function highlight(q){
+  Q=q=q.trim();
+  document.querySelectorAll('.node').forEach(g=>g.classList.remove('dim'));
+  if(!q){applyFilter();return;}
+  FLAT.forEach(n=>{
+    if(n.type==='root')return;
+    const s=n.raw;
+    let hit=false;
+    if(n.type==='stock') hit=s.name.includes(q)||s.code.includes(q)||
+      (s.reason_text||'').includes(q)||(s.reason_tags||[]).some(t=>t.includes(q));
+    else hit=n.name.includes(q);
+    const g=document.querySelector(`.node[data-id="${n.id}"]`);
+    if(g)g.classList.toggle('dim',!hit);
+  });
+}
+document.getElementById('q').addEventListener('input',e=>highlight(e.target.value));
+
+/* ---- 工具按钮 ---- */
+function setAll(c){FLAT.forEach(n=>{if(n.type!=='stock')n.collapsed=c;});layout();render();transform();}
+document.getElementById('bFit').onclick=fit;
+document.getElementById('b100').onclick=set100;
+document.getElementById('bExpand').onclick=()=>setAll(false);
+document.getElementById('bCollapse2').onclick=()=>{setAll(false);
+  FLAT.forEach(n=>{if(n.type==='topic')n.collapsed=true;});layout();render();transform();};
+document.getElementById('bCollapse1').onclick=()=>{setAll(true);};
+document.getElementById('cCross').onchange=e=>{
+  SHOW_CROSS=e.target.checked;
+  syncCross();
+  layout(); render(); transform();
+};
+document.getElementById('cLone').onchange=e=>{HIDE_LONE=e.target.checked;applyFilter();};
+document.getElementById('cLabel').onchange=e=>{SHOWLABEL=e.target.checked;render();transform();};
+document.getElementById('zIn').onclick=()=>zoom(1.2);
+document.getElementById('zOut').onclick=()=>zoom(1/1.2);
+
+document.getElementById('tDetail').onclick=()=>{
+  document.getElementById('tDetail').classList.add('on');
+  document.getElementById('tRank').classList.remove('on');
+  document.getElementById('detail').classList.remove('hide');
+  document.getElementById('rank').classList.add('hide');};
+document.getElementById('tRank').onclick=()=>{
+  document.getElementById('tRank').classList.add('on');
+  document.getElementById('tDetail').classList.remove('on');
+  document.getElementById('detail').classList.add('hide');
+  document.getElementById('rank').classList.remove('hide');};
+
+/* ---- 导出 ---- */
+function svgBlob(){
+  const c=svg.cloneNode(true);
+  c.setAttribute('xmlns',NS);
+  c.setAttribute('width',VW); c.setAttribute('height',VH);
+  c.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+  c.querySelector('#links').setAttribute('transform','translate(0,0) scale(1)');
+  c.querySelector('#nodes').setAttribute('transform','translate(0,0) scale(1)');
+  const st=document.createElement('style');
+  st.textContent='text{font-family:"Microsoft YaHei",sans-serif}';
+  c.insertBefore(st,c.firstChild);
+  return new XMLSerializer().serializeToString(c);
+}
+document.getElementById('bSvg').onclick=()=>{
+  const b=new Blob([svgBlob()],{type:'image/svg+xml'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download=`涨停思维导图_${DATA.meta.date}.svg`;a.click();};
+document.getElementById('bPng').onclick=()=>{
+  const img=new Image();
+  img.onload=()=>{const cv=document.createElement('canvas');
+    cv.width=VW*2;cv.height=VH*2;const cx=cv.getContext('2d');
+    cx.fillStyle='#f4f6f8';cx.fillRect(0,0,cv.width,cv.height);
+    cx.scale(2,2);cx.drawImage(img,0,0);
+    cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);
+      a.download=`涨停思维导图_${DATA.meta.date}.png`;a.click();});};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgBlob());};
+
+/* ---- 顶部统计 ---- */
+function initStats(){
+  const m=DATA.meta;
+  const zb=m.zb_count!=null?Math.round(m.zb_count/(m.zb_count+m.zt_count)*100):null;
+  const degraded = m.source && m.source.indexOf('akshare') >= 0;
+  const s=[
+    ['涨停',m.zt_count,'hot'],['最高板',m.max_lb+'板','hot'],
+    ['炸板',m.zb_count!=null?m.zb_count:'-',''],
+    ['炸板率',zb!=null?zb+'%':'-',zb!=null&&zb>35?'warn':''],
+    ['主题域',m.theme_count,''],['细分题材',m.topic_count,''],
+    ['副归属',m.x_on?m.x_total:'-',''],
+    ['数据源', degraded?'东财降级':'TDX', degraded?'warn':''],
+  ];
+  document.getElementById('stats').innerHTML=s.map(([k,v,c])=>
+    `<div class="stat ${c}"><i>${k}</i><b>${v}</b></div>`).join('');
+}
+
+/* ---- go ---- */
+initStats(); initThemes(); showRank();
+layout(); render(); fit();
+window.addEventListener('resize',fit);
+</script>
+</body>
+</html>
