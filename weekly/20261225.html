@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>每周复盘 2026-12-25 · 睿哥 A股短线日报</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --card2:#eef1f4; --border:#d8dee4;
+  --text:#1f2328; --dim:#5b6570; --accent:#0a66c2; --ok:#1a7f37;
+  --up:#d1242f; --down:#1a7f37; --amber:#9a6700;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  background:var(--bg);color:var(--text);
+  font-size:16px;line-height:1.8;letter-spacing:.012em;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+    "Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  padding:0 18px 64px;max-width:1140px;margin:0 auto;min-height:100vh;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-thumb{background:#c9d1d9;border-radius:6px;}
+::-webkit-scrollbar-thumb:hover{background:#b1bac4;}
+::-webkit-scrollbar-track{background:transparent;}
+
+/* ---- 顶部导航（吸顶） ---- */
+.nav{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:center;
+  flex-wrap:wrap;padding:12px 8px;margin-bottom:24px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);}
+.nav a{font-size:.88em;padding:7px 15px;border:1px solid var(--border);border-radius:8px;
+  transition:all .2s;color:var(--text);background:var(--card);}
+.nav a:hover{background:rgba(10,102,194,.08);border-color:var(--accent);text-decoration:none;}
+.nav a.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600;}
+
+.hero{text-align:center;padding:30px 16px 26px;border-bottom:1px solid var(--border);
+  margin-bottom:32px;}
+.hero h1{font-size:1.75em;line-height:1.4;color:#111418;margin-bottom:10px;letter-spacing:.02em;}
+.hero .sub{color:var(--dim);font-size:.92em;line-height:1.8;}
+section{margin-bottom:44px;}
+section h2{font-size:1.15em;color:var(--accent);margin-bottom:18px;padding-bottom:11px;
+  border-bottom:1px solid var(--border);display:flex;align-items:baseline;gap:10px;
+  flex-wrap:wrap;line-height:1.6;}
+.tag{font-size:.72em;font-weight:400;color:var(--dim);border:1px solid var(--border);
+  border-radius:20px;padding:3px 11px;}
+.hint{margin-top:12px;font-size:.82em;color:var(--dim);line-height:1.9;}
+
+/* ---- 卡片 ---- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;}
+.card{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:18px 14px 16px;text-align:center;color:var(--text);transition:all .18s;}
+.card.ok:hover{border-color:var(--accent);transform:translateY(-2px);
+  box-shadow:0 6px 22px rgba(10,102,194,.16);text-decoration:none;}
+.card.off{opacity:.4;}
+.card .icon{font-size:1.75em;line-height:1;}
+.card .name{font-size:1em;color:#111418;font-weight:600;margin-top:8px;}
+.card .tm{font-size:.78em;color:var(--dim);margin-top:3px;}
+.card .badge{display:inline-block;margin-top:10px;font-size:.72em;padding:3px 10px;
+  border-radius:20px;}
+.badge.ok{background:rgba(63,185,80,.14);color:var(--ok);border:1px solid rgba(63,185,80,.3);}
+.badge.off{background:rgba(154,165,177,.1);color:var(--dim);border:1px solid var(--border);}
+
+/* ---- 表格 ---- */
+.tblwrap{overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--border);
+  border-radius:12px;background:var(--card);}
+.tblwrap.scroll{max-height:76vh;overflow-y:auto;}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.9em;min-width:660px;
+  font-variant-numeric:tabular-nums;}
+th,td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--border);
+  white-space:nowrap;line-height:1.55;}
+thead th{background:var(--card2);color:var(--dim);font-weight:600;font-size:.94em;
+  position:sticky;top:0;z-index:2;}
+tbody tr:nth-child(even){background:rgba(0,0,0,.022);}
+tbody tr:hover{background:rgba(10,102,194,.06);}
+tbody tr:last-child td{border-bottom:0;}
+td.dt{text-align:left;padding-left:16px;color:var(--text);font-weight:600;
+  position:sticky;left:0;z-index:1;background:var(--card);}
+tbody tr:nth-child(even) td.dt{background:#fafbfc;}
+tbody tr:hover td.dt{background:#eaf2fb;}
+thead th:first-child{left:0;z-index:3;}
+td.dt .w{color:var(--dim);font-weight:400;font-size:.82em;margin-left:5px;}
+.dot{display:inline-block;min-width:30px;height:24px;line-height:22px;border-radius:6px;
+  font-size:.8em;font-weight:600;}
+.dot.y{background:rgba(63,185,80,.18);color:var(--ok);border:1px solid rgba(63,185,80,.35);}
+.dot.y:hover{background:rgba(63,185,80,.35);text-decoration:none;}
+.dot.n{background:#f1f3f5;color:#aab4bd;border:1px solid var(--border);}
+
+/* ---- 分类列表 ---- */
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;}
+.list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:13px 15px;color:var(--text);font-size:.92em;line-height:1.65;transition:all .18s;}
+.list a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;}
+.pill{display:inline-block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:11px 22px;font-size:.95em;color:var(--text);transition:all .18s;}
+.pill:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;}
+
+.foot{text-align:center;margin-top:54px;padding-top:22px;border-top:1px solid var(--border);
+  color:var(--dim);font-size:.84em;line-height:2;}
+
+/* ---- md 正文（复盘/周报/午后大盘 由 .md 渲染） ---- */
+.doc{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  max-width:880px;margin:0 auto;padding:34px 40px 42px;font-size:1.02em;line-height:1.95;}
+.doc h1{font-size:1.5em;color:#111418;margin:4px 0 20px;padding-bottom:12px;line-height:1.5;
+  border-bottom:1px solid var(--border);}
+.doc h2{font-size:1.22em;color:var(--accent);margin:36px 0 16px;display:block;border:0;
+  padding:0 0 0 12px;border-left:3px solid var(--accent);line-height:1.6;}
+.doc h3{font-size:1.08em;color:#24292f;margin:26px 0 12px;line-height:1.6;}
+.doc h4,.doc h5,.doc h6{font-size:1em;color:var(--text);margin:20px 0 10px;}
+.doc p{margin:13px 0;}
+.doc ul,.doc ol{margin:13px 0;padding-left:24px;}
+.doc li{margin:7px 0;}
+.doc li>ul,.doc li>ol{margin:6px 0;}
+.doc hr{border:0;border-top:1px solid var(--border);margin:30px 0;}
+.doc blockquote{border-left:3px solid var(--accent);background:rgba(10,102,194,.06);
+  margin:16px 0;padding:12px 18px;color:#454f5b;border-radius:0 8px 8px 0;font-size:.97em;}
+.doc blockquote p{margin:5px 0;}
+.doc code{background:var(--card2);border:1px solid var(--border);border-radius:5px;
+  padding:2px 7px;font-family:Consolas,"Courier New",monospace;font-size:.92em;
+  color:#9a3412;word-break:break-word;}
+.doc pre{background:#f6f8fa;border:1px solid var(--border);border-radius:10px;
+  padding:14px 18px;overflow-x:auto;margin:16px 0;line-height:1.7;}
+.doc pre code{background:none;border:0;padding:0;color:var(--text);font-size:.94em;}
+.doc strong{color:#111418;font-weight:600;}
+.doc .tbl{overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--border);
+  border-radius:10px;margin:18px 0;}
+.doc table{min-width:0;font-size:.96em;}
+.doc th,.doc td{white-space:normal;text-align:left;padding:10px 13px;line-height:1.7;}
+.doc thead th{background:var(--card2);color:var(--dim);}
+.doc tbody tr:nth-child(even){background:rgba(0,0,0,.022);}
+
+/* ---- 回到顶部 ---- */
+.totop{position:fixed;right:18px;bottom:18px;z-index:60;width:42px;height:42px;
+  border-radius:50%;background:var(--card);border:1px solid var(--border);color:var(--dim);
+  display:flex;align-items:center;justify-content:center;font-size:1.05em;
+  box-shadow:0 4px 16px rgba(0,0,0,.1);}
+.totop:hover{color:var(--accent);border-color:var(--accent);text-decoration:none;}
+
+@media (max-width:700px){
+  body{padding:0 12px 56px;font-size:15.5px;}
+  .nav{padding:10px 4px;gap:6px;}
+  .nav a{padding:6px 11px;font-size:.84em;}
+  .hero{padding:22px 8px 20px;margin-bottom:24px;}
+  .hero h1{font-size:1.45em;}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;}
+  .list{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
+  .doc{padding:22px 18px 30px;font-size:1em;line-height:1.9;}
+  .doc h2{margin-top:28px;}
+  th,td{padding:9px 9px;}
+  .totop{right:12px;bottom:12px;}
+}
+.rpt-meta{margin:34px 0 10px;padding:14px 16px;border:1px solid #e3e7ec;border-radius:10px;background:#fafbfc;color:#5f6873;font-size:12.5px;line-height:1.8}.rpt-meta-h{font-weight:600;font-size:13px;color:#6b7480;margin:0 0 8px}.rpt-meta h2,.rpt-meta h3,.rpt-meta h4{font-size:13.5px;color:#5f6873;margin:10px 0 6px;border:0;padding:0;background:none}.rpt-meta table{font-size:12.5px;margin:4px 0}.rpt-meta th,.rpt-meta td{padding:4px 7px}.rpt-meta ul,.rpt-meta ol{margin:6px 0 0;padding-left:18px}.rpt-meta code{font-size:12px}.rpt-meta hr{display:none}.rpt-nav{position:sticky;top:0;z-index:60;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 6px;margin:0 0 22px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #d8dee4;font-family:-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.6}.rpt-nav a{font-size:.86em;padding:6px 14px;border:1px solid #d8dee4;border-radius:8px;color:#1f2328;background:#fff;text-decoration:none;transition:all .2s;white-space:nowrap}.rpt-nav a:hover{background:rgba(10,102,194,.08);border-color:#0a66c2;text-decoration:none}.rpt-nav a.active{background:#0a66c2;color:#fff;border-color:#0a66c2;font-weight:600}.rpt-nav.canvas{position:static;margin:0;border-radius:0;border-left:0;border-right:0;border-top:0;box-shadow:0 2px 10px rgba(0,0,0,.08);flex:0 0 auto}body:has(>.rpt-nav.canvas){display:flex;flex-direction:column;height:100vh;overflow:hidden;padding:0}body:has(>.rpt-nav.canvas)>.app{flex:1 1 0;min-height:0;height:auto}@media(max-width:760px){.rpt-nav{padding:8px 4px;gap:5px;margin-bottom:16px}.rpt-nav a{padding:5px 10px;font-size:.8em}}@media(max-width:760px){html,body{max-width:100%;overflow-x:hidden}.rpt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}table{max-width:100%}th,td{padding:5px 6px}img,svg,video,iframe,pre{max-width:100%;height:auto}body{overflow-wrap:anywhere;word-break:break-word}h1{font-size:20px}h2{font-size:16px}h3{font-size:15px}}</style>
+</head>
+<body>
+<!--rptnav:start--><div class="rpt-nav"><a href="../index.html">🏠 首页</a><a href="../index.html#latest">📅 最新</a><a href="../index.html#archive">🗂️ 历史归档</a><a href="../weekly/index.html" class="active" title="每周复盘 列表">📅 每周复盘</a></div><!--rptnav:end--><div class="hero"><h1>📅 每周复盘</h1><div class="sub">2026-12-25 周五 · 归档自 2026-W52.md</div></div><div class="doc"><blockquote></blockquote>
+<h2>1. 本周市场概览</h2>
+<p><strong>指数</strong>：上证 3624.26→3603.06→3578.63→3583.72→3557.74（较上周五 3619.74 周跌 1.71%，失守 3600 创阶段新低）；深成 10833.03→10310.05（周跌 3.85%）；创业板 2365.32→2189.33（周跌 6.37%）。两市成交 13598.9→14340.1→13110.2→11982.7（周四刷新年内新低）→12265.0 亿。</p>
+<p><strong>主线板块</strong>（每日换挡）：周一网安/商用密码/抗量子/信创约 25-30 只（微软后量子加密提前＋国家数据局数据基建，软件开发 +6.93% 净 +74.69 亿）、AI 营销、CXO→周二汽零/机器人局部、食品饮料、海南自贸（科技五线合计净流出约 430 亿，美《2026 年出口管制现代化法案》）→周三银行保险护盘（+69.85/+13.19 亿）、光刻机设备材料（SEMI/ASML）、食品水产→周四机器人/减速器/汽零概念超 30 只、行业口径 27 只（工信部等九部门标准指南＋宇树 G1-D 进厂，自动化/通用/汽零合计净 +88.34 亿）→周五高股息红利/大金融净 +72.78 亿、网安量子（微软 .NET 漏洞预警）、固态电池（丰田）、稀土永磁，昨日机器人批量跌停。</p>
+<p><strong>情绪周期</strong>（一周四切、两次修复一日游）：修复(12-21)→退潮(12-22)→退潮(12-23)→跳级修复(12-24)→退潮(12-25)。涨停 86/32/32/62/24，跌停 10/22/24/14/66，炸板率 26.5%/46.67%/36.0%/27.06%/38.46%，宽度 84.43%/19.35%/12.84%/52.71%/13.14%，全市场 net +719.03/-992.92/-751.85/-13.85/-831.21 亿，涨停股净流出比例 65.1%/80.6%/81.2%/79.0%/83.3%。</p>
+<h2>2. 本周思维方法进展</h2>
+<ol><li><strong>"宽度极值+资金反转"不等于发酵</strong>：12-21 五腿修复但量能仅 +0.98%、晋级 18%、1 进 2 腰斩 7.5%、涨停股 65.1% 净流出，次日即退潮；修复定级取最短腿。</li><li><strong>放量必须联判宽度与资金方向</strong>：+741 亿伴随宽度 19.35%/net -992.92 亿＝恐慌换手；-1230 亿缩量伴随跌&gt;5% 471→584＝缩量阴跌非止跌；+282 亿伴随 85/90 板块下跌与跌停 66＝放量杀跌。</li><li><strong>"地量＋涨停股多数净流出＋高标炸板"是修复一日游完备前置组合</strong>：12-24 三条件全中，12-25 以跌停 14→66、宽度 52.71%→13.14%、net 收窄转扩大兑现；判据在涨停股净流出比例与高标封板质量，不在涨停绝对家数。</li><li><strong>高度腿须做异常行剔除＋漏采自检＋收盘价复核</strong>：12-22 百傲化学停牌无成交行（有效涨停 31 非 32）、12-23 奥普光电 +9.80% 漏采、12-24 重庆钢铁 +10.31% 漏采与粤宏远A盘中 6 连板收盘炸板（同花顺 +10.07% vs 腾讯 +9.04%）；媒体区间板数与接口连续板不同源。</li><li><strong>政策/事件催化型主线是双刃剑</strong>：12-21 网安软件 +6.93% 净 +74.69 亿，12-22 转为 -2.90% 净 -47.42 亿；"政策日历+开盘前公告"监控须并列覆盖海外利空侧。</li><li><strong>接力指标改善不能外推全市场</strong>：12-23 炸板率/溢价/胜率/晋级/1 进 2/最高板六项同步改善，宽度却降至 12.84%、净流入个股 15.69%、90 板块仅 2 涨，仍记退潮第 2 日。</li><li><strong>概念合力须跨行业归集、并用涨停股资金验真伪</strong>：机器人 27 只分散于汽零/通用/自动化/专用设备；12-25 涨停 24 只覆盖 17 个行业且 83.3% 净流出＝事件催化不等于板块合力。</li><li><strong>全市场止血、权重吸金与打板派发可同日并存</strong>：12-24 全市场 net 收窄 738 亿而涨停股净流出扩大至 -44.72 亿；12-25 红利净 +72.78 亿而跌&gt;5% 达 1325 只，指数跌幅掩盖中小盘杀伤。</li></ol>
+<h2>3. 仍存在的主要盲区</h2>
+<ol><li><strong>事件驱动主线反复逃出昨日强势池且一日反转</strong>：本周网安、银行光刻、机器人至少 3 次；监控仍靠事后归因，未建稳定流程。</li><li><strong>涨停池数据质量连续三日扰动高度腿</strong>：异常行、漏采、盘中封板收盘炸板均为人工事后发现，未固化为脚本自动修正。</li><li><strong>修复日表象反复带偏初判</strong>：涨停家数与宽度改善两次被误读为发酵，最短腿判据虽已固化但当日初判仍受影响。</li><li><strong>发布器 pick 时刻闸门与 16:55 排程冲突</strong>：18:30 计划时刻导致连续第 17 个交易日需 --force 强推。</li><li><strong>口径与台账失活</strong>：任务说明 v2 与脚本 settle.ver=5 持续不一致；环境闸门自 12-22 起连续空头（创业板指 MA20 下方 -2.97%→-6.70%），台账新增连续 0、停在 131 条，滚动胜率 33.9%、平均 -1.94%，双口径负期望。</li></ol>
+<h2>4. 下周关注方向</h2>
+<ul><li><strong>指数/量能</strong>：上证 3557.74、创业板 2189.33（MA20 下方 -6.70%、MA60 下方 -12.81%），成交 12265 亿，观察量能台阶是否出现。</li><li><strong>情绪</strong>：周五退潮第 1 日，涨停 24/跌停 66、宽度 13.14%、晋级 12.9%、1 进 2 9.26%、涨停股 83.3% 净流出，收盘最高 4 板广东鸿图。</li><li><strong>资金</strong>：全市场 net -831.21 亿；保险/银行/证券 +72.78 亿、招商港口/青岛港/瀚蓝环境/华新建材/中信银行创历史新高；汽零 -64.60、通用设备 -64.03、半导体 -54.28、消费电子 -43.97 亿。</li><li><strong>催化事实</strong>：微软 .NET Framework 漏洞已被蠕虫利用；丰田全固态电池进入生产准备（EVTank 测算 2030 年出货 614.1GWh）；特朗普出口管制一揽子与外交部反制表态；元旦假期临近。</li></ul>
+<h2>5. 改进建议</h2>
+<ol><li><strong>涨停池异常行自检落脚本</strong>：在 <code>nontdx_src.py</code> 情绪采集输出中增加三项自动校验——剔除停牌无成交行（pct=-100/open=0）、对"主板 pct≥9.8 且不在 zt_list"做漏采差集回写、最高标做同花顺/腾讯收盘价双源比对并并列标注"盘中封板收盘炸板"，消除 12-22 百傲化学、12-23 奥普光电、12-24 重庆钢铁与粤宏远A 的连续误判。</li><li><strong>统一台账口径与任务说明</strong>：把周度选股自动任务 prompt 中的 v2 口径（-7%、+6%/+10%、5 日、settle.ver=2）改为 <code>short_pick_daily.py</code> 实际执行的 v5（-10%、+10%/+15%、T+1 t+2 了结、settle.ver=5），消除连续 17 日口径不一致待办。</li><li><strong>修复日派发指纹写进环境闸门</strong>：在 <code>short_pick_daily.py</code> 环境闸门新增两条客观约束——涨停股全单净流出比例 ≥75% 且成交无增量台阶时抑制"反弹"档判定、昨日最强主线次日批量跌停时强制降级为空头，依据 12-21→12-22 与 12-24→12-25 两次修复一日游样本。</li></ol></div><a class="totop" href="#" title="回到顶部">↑</a><div class="foot">自动归档：盘前 07:00 · 早盘 09:55 · 午后大盘 14:43 · 竞价 15:45 · 情绪/预测 17:00<br>收盘后批次（导图 / 双视角 / 主板接力）16:35 · <b>短线选股 18:30</b> · 二波 21:00 · 周报 周五 23:00<br><a href="./portfolio/index.html" style="color:inherit;text-decoration:underline">💼 模拟持仓</a>（纸上交易模拟盘，非真实持仓）&nbsp;·&nbsp; 主板接力（10cm 一进二/二进三）为专题类，不计入每日类计数<br>数据来源：非TDX主源优先（腾讯/新浪/同花顺/东财），通达信仅作兜底补缺<br>© 2026 睿哥 &nbsp;·&nbsp; ⚠️ 仅供研究参考，不构成投资建议</div><!--metatail:start--><section class="rpt-meta"><div class="rpt-meta-h">📡 数据源与口径声明</div><p>本周 5 个交易日日志齐全，无节假日。基准为各日收盘。仅记录客观事实与逻辑分析，不含操作建议。TDX 全程未注入（headless 设计行为）；main_net 指数级与个股级全缺失，资金一律用同花顺全单 net 口径、不可套 1 亿/5000 万阈值。</p></section><!--metatail:end-->
+</body>
+</html>
